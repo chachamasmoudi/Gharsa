@@ -1,4 +1,5 @@
 
+const API_BASE_URL = "http://100.78.145.28:7070/api/v1";
 const loginTab = document.getElementById("loginTab");
 const registerTab = document.getElementById("registerTab");
 
@@ -32,6 +33,39 @@ function clearMessages() {
         element.textContent = "";
         element.classList.remove("success");
     });
+}
+
+function showMessage(element, message, isSuccess = false) {
+    element.textContent = message;
+    element.classList.toggle("success", isSuccess);
+}
+
+function setFormLoading(form, isLoading) {
+    const button = form.querySelector('button[type="submit"]');
+
+    button.disabled = isLoading;
+    button.style.opacity = isLoading ? "0.7" : "";
+    button.style.cursor = isLoading ? "wait" : "";
+}
+
+async function sendRequest(endpoint, data) {
+    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    });
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+        throw new Error(
+            result.error || `Erreur serveur (${response.status})`
+        );
+    }
+
+    return result;
 }
 
 loginTab.addEventListener("click", () => {
@@ -100,7 +134,8 @@ function validatePassword(input, errorElement) {
     return true;
 }
 
-loginForm.addEventListener("submit", (event) => {
+// Login
+loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const emailInput = document.getElementById("loginEmail");
@@ -120,11 +155,45 @@ loginForm.addEventListener("submit", (event) => {
         return;
     }
 
-    message.textContent =
-        "L'interface est prête. La connexion sera activée après l'intégration de l'API Backend.";
+    setFormLoading(loginForm, true);
+
+    try {
+        const result = await sendRequest("/auth/login", {
+            email: emailInput.value.trim(),
+            password: passwordInput.value
+        });
+
+        if (!result.token) {
+            throw new Error("Le serveur n'a pas retourné de token.");
+        }
+
+        const { token, ...user } = result;
+
+        sessionStorage.setItem("gharsa_token", token);
+        sessionStorage.setItem("gharsa_user", JSON.stringify(user));
+
+        showMessage(
+            message,
+            "Connexion réussie ! Votre session est prête.",
+            true
+        );
+
+        loginForm.reset();
+
+    } catch (error) {
+        showMessage(
+            message,
+            error.message === "Failed to fetch"
+                ? "Impossible de contacter le serveur. Vérifiez que le Backend est démarré."
+                : error.message
+        );
+    } finally {
+        setFormLoading(loginForm, false);
+    }
 });
 
-registerForm.addEventListener("submit", (event) => {
+// Register
+registerForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const nameInput = document.getElementById("registerName");
@@ -139,11 +208,10 @@ registerForm.addEventListener("submit", (event) => {
     message.textContent = "";
     message.classList.remove("success");
 
-    let isNameValid = true;
+    const fullName = nameInput.value.trim();
 
-    if (!nameInput.value.trim()) {
+    if (!fullName) {
         nameError.textContent = "Veuillez saisir votre nom complet.";
-        isNameValid = false;
     } else {
         nameError.textContent = "";
     }
@@ -151,10 +219,40 @@ registerForm.addEventListener("submit", (event) => {
     const isEmailValid = validateEmail(emailInput, emailError);
     const isPasswordValid = validatePassword(passwordInput, passwordError);
 
-    if (!isNameValid || !isEmailValid || !isPasswordValid) {
+    if (!fullName || !isEmailValid || !isPasswordValid) {
         return;
     }
 
-    message.textContent =
-        "Votre formulaire est prêt. La création du compte sera activée après l'intégration de l'API Backend.";
+    setFormLoading(registerForm, true);
+
+    try {
+        await sendRequest("/auth/register", {
+            fullName: fullName,
+            email: emailInput.value.trim(),
+            password: passwordInput.value
+        });
+
+        const registeredEmail = emailInput.value.trim();
+
+        registerForm.reset();
+        showAuthSection("login");
+
+        document.getElementById("loginEmail").value = registeredEmail;
+
+        showMessage(
+            document.getElementById("loginMessage"),
+            "Votre compte a été créé avec succès. Connectez-vous maintenant.",
+            true
+        );
+
+    } catch (error) {
+        showMessage(
+            message,
+            error.message === "Failed to fetch"
+                ? "Impossible de contacter le serveur. Vérifiez que le Backend est démarré."
+                : error.message
+        );
+    } finally {
+        setFormLoading(registerForm, false);
+    }
 });
