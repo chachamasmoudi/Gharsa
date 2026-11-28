@@ -7,6 +7,7 @@ import gharsa.model.Sensor;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class SensorRepository {
 
@@ -24,6 +25,35 @@ public class SensorRepository {
             }
         } catch (SQLException e) {
             throw new RuntimeException("Erreur lecture des capteurs", e);
+        }
+    }
+
+    public Optional<Sensor> findByPlotAndType(long plotId, String sensorType) {
+        String sql = "SELECT id, plot_id, sensor_type, unit, active FROM sensors WHERE plot_id = ? AND sensor_type = ?";
+        try (Connection c = Database.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setLong(1, plotId);
+            ps.setString(2, sensorType);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return Optional.of(new Sensor(rs.getLong("id"), rs.getLong("plot_id"),
+                            rs.getString("sensor_type"), rs.getString("unit"), rs.getInt("active") == 1));
+                }
+                return Optional.empty();
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Erreur lecture du capteur", e);
+        }
+    }
+
+    public void insertReading(long sensorId, double value, String measuredAt) {
+        String sql = "INSERT INTO sensor_readings (sensor_id, value, measured_at) VALUES (?, ?, ?)";
+        try (Connection c = Database.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setLong(1, sensorId);
+            ps.setDouble(2, value);
+            ps.setString(3, measuredAt);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Erreur enregistrement de la mesure", e);
         }
     }
 
