@@ -1,4 +1,3 @@
 package gharsa.model;
 
-public class Reading {
-}
+public record Reading(long id, String sensorType, double value, String unit, String measuredAt) {}

@@ -1,4 +1,3 @@
 package gharsa.model;
 
-public class Sensor {
-}
+public record Sensor(long id, long plotId, String sensorType, String unit, boolean active) {}

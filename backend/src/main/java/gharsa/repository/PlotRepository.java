@@ -14,6 +14,13 @@ public class PlotRepository {
     private static final String COLS =
             "id, user_id, name, latitude, longitude, area, crop_type, soil_type, planting_date, growth_stage";
 
+    private static final String[][] DEFAULT_SENSORS = {
+            {"SOIL_MOISTURE", "%"},
+            {"SOIL_TEMPERATURE", "°C"},
+            {"AIR_HUMIDITY", "%"},
+            {"LIGHT_INTENSITY", "lux"}
+    };
+
     private static Double dbl(ResultSet rs, String col) throws SQLException {
         double v = rs.getDouble(col);
         return rs.wasNull() ? null : v;
@@ -60,22 +67,42 @@ public class PlotRepository {
     public Plot create(long userId, PlotData d) {
         String sql = "INSERT INTO plots (user_id, name, latitude, longitude, area, crop_type, soil_type, "
                 + "planting_date, growth_stage) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
-        try (Connection c = Database.getConnection();
-             PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-            ps.setLong(1, userId);
-            ps.setString(2, d.name());
-            setDbl(ps, 3, d.latitude());
-            setDbl(ps, 4, d.longitude());
-            setDbl(ps, 5, d.area());
-            ps.setString(6, d.cropType());
-            ps.setString(7, d.soilType());
-            ps.setString(8, d.plantingDate());
-            ps.setString(9, d.growthStage());
-            ps.executeUpdate();
-            try (ResultSet keys = ps.getGeneratedKeys()) {
-                keys.next();
-                return new Plot(keys.getLong(1), userId, d.name(), d.latitude(), d.longitude(), d.area(),
+        try (Connection c = Database.getConnection()) {
+            c.setAutoCommit(false);
+            try {
+                long plotId;
+                try (PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+                    ps.setLong(1, userId);
+                    ps.setString(2, d.name());
+                    setDbl(ps, 3, d.latitude());
+                    setDbl(ps, 4, d.longitude());
+                    setDbl(ps, 5, d.area());
+                    ps.setString(6, d.cropType());
+                    ps.setString(7, d.soilType());
+                    ps.setString(8, d.plantingDate());
+                    ps.setString(9, d.growthStage());
+                    ps.executeUpdate();
+                    try (ResultSet keys = ps.getGeneratedKeys()) {
+                        keys.next();
+                        plotId = keys.getLong(1);
+                    }
+                }
+                try (PreparedStatement ps = c.prepareStatement(
+                        "INSERT INTO sensors (plot_id, sensor_type, unit) VALUES (?, ?, ?)")) {
+                    for (String[] s : DEFAULT_SENSORS) {
+                        ps.setLong(1, plotId);
+                        ps.setString(2, s[0]);
+                        ps.setString(3, s[1]);
+                        ps.addBatch();
+                    }
+                    ps.executeBatch();
+                }
+                c.commit();
+                return new Plot(plotId, userId, d.name(), d.latitude(), d.longitude(), d.area(),
                         d.cropType(), d.soilType(), d.plantingDate(), d.growthStage());
+            } catch (SQLException e) {
+                c.rollback();
+                throw e;
             }
         } catch (SQLException e) {
             throw new RuntimeException("Erreur création de la parcelle", e);

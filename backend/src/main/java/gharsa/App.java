@@ -13,6 +13,11 @@ import java.util.Map;
 import gharsa.controller.PlotController;
 import gharsa.repository.PlotRepository;
 import gharsa.service.PlotService;
+
+import gharsa.controller.SensorController;
+import gharsa.repository.PlotRepository;
+import gharsa.repository.SensorRepository;
+import gharsa.service.PlotService;
 public class App {
 
     public static void main(String[] args) {
@@ -30,7 +35,9 @@ public class App {
 
         app.get("/api/v1/health", ctx -> ctx.json(Map.of("status", "ok", "service", "gharsa-backend")));
         new AuthController(new AuthService(new UserRepository()), tokens).register(app);
-        new PlotController(new PlotService(new PlotRepository())).register(app);
+        PlotService plotService = new PlotService(new PlotRepository());
+        new PlotController(plotService).register(app);
+        new SensorController(plotService, new SensorRepository()).register(app);
         app.start(7070);
     }
 }
