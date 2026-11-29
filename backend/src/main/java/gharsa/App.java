@@ -14,6 +14,8 @@ import gharsa.service.ReadingService;
 import gharsa.service.TokenService;
 import gharsa.tcp.SensorTcpServer;
 import io.javalin.Javalin;
+import gharsa.messaging.SensorEventPublisher;
+import gharsa.messaging.SensorEventSubscriber;
 
 import java.util.Map;
 
@@ -40,7 +42,9 @@ public class App {
 
         SensorRepository sensorRepository = new SensorRepository();
         new SensorController(plotService, sensorRepository).register(app);
-        new SensorTcpServer(9090, new ReadingService(sensorRepository)).start();
+        SensorEventPublisher publisher = new SensorEventPublisher();
+        new SensorEventSubscriber().start();
+        new SensorTcpServer(9090, new ReadingService(sensorRepository, publisher)).start();
 
         app.start(7070);
     }

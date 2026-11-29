@@ -1,5 +1,7 @@
 package gharsa.service;
 
+import gharsa.messaging.ReadingEvent;
+import gharsa.messaging.SensorEventPublisher;
 import gharsa.model.Sensor;
 import gharsa.repository.SensorRepository;
 import gharsa.tcp.SensorMessage;
@@ -18,9 +20,11 @@ public class ReadingService {
             "LIGHT_INTENSITY", new double[]{0, 200000});
 
     private final SensorRepository sensors;
+    private final SensorEventPublisher publisher;
 
-    public ReadingService(SensorRepository sensors) {
+    public ReadingService(SensorRepository sensors, SensorEventPublisher publisher) {
         this.sensors = sensors;
+        this.publisher = publisher;
     }
 
     public void ingest(SensorMessage m) {
@@ -55,5 +59,6 @@ public class ReadingService {
             }
         }
         sensors.insertReading(s.id(), v, ts);
+        publisher.publish(new ReadingEvent(m.plotId(), m.sensorType(), v, m.unit(), ts));
     }
 }
