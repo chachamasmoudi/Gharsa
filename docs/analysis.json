@@ -1,0 +1,43 @@
+﻿{
+    "plotId":  3,
+    "status":  "HEALTHY",
+    "evaluatedAt":  "2026-12-01T21:25:14",
+    "sensors":  [
+                    {
+                        "sensorType":  "SOIL_MOISTURE",
+                        "value":  57.3,
+                        "unit":  "%",
+                        "measuredAt":  "2026-12-01T21:21:12",
+                        "level":  "HEALTHY",
+                        "message":  "HumiditÃ© du sol normale",
+                        "recommendation":  "Aucune action requise"
+                    },
+                    {
+                        "sensorType":  "SOIL_TEMPERATURE",
+                        "value":  18.44,
+                        "unit":  "Â°C",
+                        "measuredAt":  "2026-12-01T21:21:12",
+                        "level":  "HEALTHY",
+                        "message":  "TempÃ©rature du sol normale",
+                        "recommendation":  "Aucune action requise"
+                    },
+                    {
+                        "sensorType":  "AIR_HUMIDITY",
+                        "value":  56.85,
+                        "unit":  "%",
+                        "measuredAt":  "2026-12-01T21:21:12",
+                        "level":  "HEALTHY",
+                        "message":  "HumiditÃ© de l\u0027air normale",
+                        "recommendation":  "Aucune action requise"
+                    },
+                    {
+                        "sensorType":  "LIGHT_INTENSITY",
+                        "value":  65238.48,
+                        "unit":  "lux",
+                        "measuredAt":  "2026-12-01T21:21:12",
+                        "level":  "HEALTHY",
+                        "message":  "LuminositÃ© normale",
+                        "recommendation":  "Aucune action requise"
+                    }
+                ]
+}

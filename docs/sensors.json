@@ -1,0 +1,33 @@
+﻿{
+    "value":  [
+                  {
+                      "id":  5,
+                      "plotId":  3,
+                      "sensorType":  "SOIL_MOISTURE",
+                      "unit":  "%",
+                      "active":  true
+                  },
+                  {
+                      "id":  6,
+                      "plotId":  3,
+                      "sensorType":  "SOIL_TEMPERATURE",
+                      "unit":  "Â°C",
+                      "active":  true
+                  },
+                  {
+                      "id":  7,
+                      "plotId":  3,
+                      "sensorType":  "AIR_HUMIDITY",
+                      "unit":  "%",
+                      "active":  true
+                  },
+                  {
+                      "id":  8,
+                      "plotId":  3,
+                      "sensorType":  "LIGHT_INTENSITY",
+                      "unit":  "lux",
+                      "active":  true
+                  }
+              ],
+    "Count":  4
+}

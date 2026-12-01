@@ -1,0 +1,26 @@
+﻿{
+    "value":  [
+                  {
+                      "id":  7051,
+                      "sensorType":  "LIGHT_INTENSITY",
+                      "value":  65238.48,
+                      "unit":  "lux",
+                      "measuredAt":  "2026-12-01T21:21:12"
+                  },
+                  {
+                      "id":  7050,
+                      "sensorType":  "AIR_HUMIDITY",
+                      "value":  56.85,
+                      "unit":  "%",
+                      "measuredAt":  "2026-12-01T21:21:12"
+                  },
+                  {
+                      "id":  7049,
+                      "sensorType":  "SOIL_MOISTURE",
+                      "value":  57.3,
+                      "unit":  "%",
+                      "measuredAt":  "2026-12-01T21:21:12"
+                  }
+              ],
+    "Count":  3
+}
