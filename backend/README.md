@@ -78,7 +78,17 @@ L'ordre compte. Chaque étape se lance dans sa propre fenêtre.
     - `Abonné JMS actif sur topic/agri-alerts`
     - `Listening on http://localhost:7070/`
 
-3. **Simulateur de capteurs** : le lancer dans sa propre fenêtre . Il envoie en continu les 4 mesures de chaque parcelle.
+3. **Simulateur de capteurs** : 
+
+   Dans une fenêtre séparée, après le lancement du backend :
+```
+cd sensor-nodes
+mvn compile exec:java -Dexec.args="<idParcelle> <intervalleSecondes> <vitesse>"
+```
+
+Exemple : `-Dexec.args="2 5 60"` simule la parcelle 2, une mesure toutes les 5 s, temps accéléré ×60.
+
+Il envoie en continu les 4 mesures de chaque parcelle.
 
 ## Capteurs et protocole TCP
 
