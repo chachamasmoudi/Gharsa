@@ -16,6 +16,11 @@ import gharsa.tcp.SensorTcpServer;
 import io.javalin.Javalin;
 import gharsa.messaging.SensorEventPublisher;
 import gharsa.messaging.SensorEventSubscriber;
+import gharsa.analysis.AlertPublisher;
+import gharsa.analysis.AnalysisRules;
+import gharsa.analysis.AnalysisService;
+import gharsa.controller.AnalysisController;
+import gharsa.repository.AnalysisRepository;
 
 import java.util.Map;
 
@@ -23,11 +28,6 @@ public class App {
 
     public static void main(String[] args) {
         Database.init();
-        String pw = System.getenv("GHARSA_BROKER_PASSWORD");
-        String usr = System.getenv("GHARSA_BROKER_USER");
-        System.out.println("Diagnostic JMS : utilisateur=[" + usr + "] longueur du mot de passe="
-                + (pw == null ? "absent" : pw.length()));
-
         Javalin app = Javalin.create(config -> {
             // Le frontend sera servi depuis une autre origine : on autorise CORS
             config.bundledPlugins.enableCors(cors ->
@@ -46,8 +46,15 @@ public class App {
 
         SensorRepository sensorRepository = new SensorRepository();
         new SensorController(plotService, sensorRepository).register(app);
+
+        // Analyse agricole
+        AnalysisService analysisService = new AnalysisService(
+                AnalysisRules.load(), new AnalysisRepository(), new AlertPublisher());
+        new AnalysisController(plotService, analysisService).register(app);
+
         SensorEventPublisher publisher = new SensorEventPublisher();
-        new SensorEventSubscriber().start();
+        new SensorEventSubscriber(analysisService).start();
+        new gharsa.messaging.AlertSubscriber().start();
         new SensorTcpServer(9090, new ReadingService(sensorRepository, publisher)).start();
 
         app.start(7070);

@@ -39,3 +39,20 @@ CREATE TABLE IF NOT EXISTS sensor_readings (
     measured_at TEXT    NOT NULL,
     FOREIGN KEY (sensor_id) REFERENCES sensors(id) ON DELETE CASCADE
 );
+
+CREATE TABLE IF NOT EXISTS alerts (
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    plot_id        INTEGER NOT NULL,
+    sensor_type    TEXT    NOT NULL,
+    level          TEXT    NOT NULL,
+    message        TEXT    NOT NULL,
+    recommendation TEXT,
+    value          REAL    NOT NULL,
+    status         TEXT    NOT NULL DEFAULT 'OPEN',
+    opened_at      TEXT    NOT NULL,
+    closed_at      TEXT,
+    FOREIGN KEY (plot_id) REFERENCES plots(id) ON DELETE CASCADE
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS ux_alerts_open
+    ON alerts(plot_id, sensor_type) WHERE status = 'OPEN';

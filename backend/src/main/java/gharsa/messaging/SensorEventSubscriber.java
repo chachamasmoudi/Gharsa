@@ -1,10 +1,19 @@
 package gharsa.messaging;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import gharsa.analysis.AnalysisService;
 import jakarta.jms.*;
 
 import java.util.concurrent.CountDownLatch;
 
 public class SensorEventSubscriber {
+
+    private final ObjectMapper mapper = new ObjectMapper();
+    private final AnalysisService analysis;
+
+    public SensorEventSubscriber(AnalysisService analysis) {
+        this.analysis = analysis;
+    }
 
     public void start() {
         Thread t = new Thread(this::run, "jms-subscriber");
@@ -46,10 +55,15 @@ public class SensorEventSubscriber {
     private void onMessage(Message message) {
         try {
             if (message instanceof TextMessage tm) {
-                System.out.println("[JMS " + JmsResources.SENSOR_EVENTS + "] " + tm.getText());
+                String text = tm.getText();
+                System.out.println("[JMS " + JmsResources.SENSOR_EVENTS + "] " + text);
+                analysis.onReading(mapper.readValue(text, ReadingEvent.class));
             }
         } catch (JMSException e) {
             System.err.println("Abonné JMS : message illisible : " + e.getMessage());
+        } catch (Exception e) {
+            // une erreur d'analyse ne doit pas arrêter l'abonné
+            System.err.println("Analyse : échec sur un événement : " + e.getMessage());
         }
     }
 }
