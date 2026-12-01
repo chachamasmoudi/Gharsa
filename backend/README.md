@@ -166,6 +166,7 @@ Exemple de réponse de `/plots/3/analysis` :
 Arrêter le simulateur, démarrer le broker et le backend, puis dans PowerShell :
 
 ```powershell
+cd C:\Users\masmo\Desktop\Gharsa\backend
 .\test-alerte.ps1 -PlotId <id_parcelle> -Email <email> -Password <mot_de_passe_du_compte>
 ```
 
