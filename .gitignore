@@ -1,0 +1,4 @@
+backend/target/
+backend/data/*.db
+.idea/
+sensor-nodes/target/

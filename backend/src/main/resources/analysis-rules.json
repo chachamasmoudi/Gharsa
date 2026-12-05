@@ -1,0 +1,28 @@
+{
+  "SOIL_MOISTURE": {
+    "label": "Humidité du sol",
+    "warningLow": 30, "criticalLow": 20,
+    "warningHigh": 75, "criticalHigh": 85,
+    "lowAdvice": "Sol trop sec : planifier une irrigation.",
+    "highAdvice": "Sol saturé : suspendre l'irrigation et vérifier le drainage."
+  },
+  "SOIL_TEMPERATURE": {
+    "label": "Température du sol",
+    "warningLow": 8, "criticalLow": 3,
+    "warningHigh": 32, "criticalHigh": 38,
+    "lowAdvice": "Sol froid : risque de gel, protéger les racines.",
+    "highAdvice": "Sol très chaud : pailler et arroser aux heures fraîches."
+  },
+  "AIR_HUMIDITY": {
+    "label": "Humidité de l'air",
+    "warningLow": 30, "criticalLow": 20,
+    "warningHigh": 85, "criticalHigh": 95,
+    "lowAdvice": "Air très sec : surveiller le stress hydrique des arbres.",
+    "highAdvice": "Air très humide : risque de maladies fongiques, surveiller les feuilles."
+  },
+  "LIGHT_INTENSITY": {
+    "label": "Luminosité",
+    "warningHigh": 110000, "criticalHigh": 130000,
+    "highAdvice": "Rayonnement très fort : risque de brûlure, surveiller l'état des feuilles."
+  }
+}
