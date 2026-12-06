@@ -10,9 +10,14 @@ public class SensorEventSubscriber {
 
     private final ObjectMapper mapper = new ObjectMapper();
     private final AnalysisService analysis;
+    private volatile boolean subscribed = false;
 
     public SensorEventSubscriber(AnalysisService analysis) {
         this.analysis = analysis;
+    }
+
+    public boolean isSubscribed() {
+        return subscribed;
     }
 
     public void start() {
@@ -33,15 +38,23 @@ public class SensorEventSubscriber {
                 Topic topic = JmsResources.topic(JmsResources.SENSOR_EVENTS);
                 CountDownLatch lost = new CountDownLatch(1);
                 try (JMSContext ctx = cf.createContext(JmsResources.user(), password)) {
-                    ctx.setExceptionListener(e -> lost.countDown());
+                    ctx.setExceptionListener(e -> {
+                        subscribed = false;
+                        lost.countDown();
+                    });
                     JMSConsumer consumer = ctx.createConsumer(topic);
                     consumer.setMessageListener(this::onMessage);
+                    subscribed = true;
                     System.out.println("Abonné JMS actif sur " + JmsResources.SENSOR_EVENTS);
                     lost.await();
+                } finally {
+                    subscribed = false;
                 }
             } catch (InterruptedException e) {
+                subscribed = false;
                 return;
             } catch (Exception e) {
+                subscribed = false;
                 System.err.println("Abonné JMS : " + e.getMessage() + " (nouvelle tentative dans 10 s)");
             }
             try {

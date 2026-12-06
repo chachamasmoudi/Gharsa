@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes parcelles | Gharsa</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/dashboard.css?v=20261206_hdr">
+    <link rel="stylesheet" href="css/parcels.css">
+    <script>if (localStorage.getItem("gharsa_sidebar_collapsed") === "true") document.documentElement.classList.add("sidebar-collapsed");</script>
+</head>
+
+<body>
+<div class="app-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+            <a href="dashboard.html" class="brand" title="Gharsa">
+                <span class="brand-logo-wrap">
+                    <img src="assets/gharsa-logo.png" alt="Gharsa" class="brand-logo-img">
+                </span>
+            </a>
+            <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Réduire la barre latérale" aria-expanded="true" title="Réduire le menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
+        </div>
+
+        <div class="sidebar-label">MENU PRINCIPAL</div>
+
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="parcels.html" class="nav-link active" aria-current="page">
+                <span class="nav-icon">▦</span>
+                <span>Mes parcelles</span>
+            </a>
+
+            <a href="sensors.html" class="nav-link">
+                <span class="nav-icon">⌁</span>
+                <span>Capteurs</span>
+            </a>
+
+            <a href="weather.html" class="nav-link">
+                <span class="nav-icon">☼</span>
+                <span>Météo</span>
+            </a>
+
+            <a href="alerts.html" class="nav-link">
+                <span class="nav-icon">♧</span>
+                <span>Alertes</span>
+            </a>
+
+            <a href="ai-diagnosis.html" class="nav-link">
+                <span class="nav-icon">✧</span>
+                <span>Diagnostic IA</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="profile.html" class="nav-link">
+                <span class="nav-icon">◉</span>
+                <span>Mon profil</span>
+            </a>
+
+            <button class="nav-link logout-button" id="logoutButton">
+                <span class="nav-icon">↪</span>
+                <span>Déconnexion</span>
+            </button>
+        <div class="sidebar-footer"><span class="footer-dot" aria-hidden="true"></span><span>Plateforme agricole Gharsa</span></div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Ouvrir la navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+
+            <div class="breadcrumb">
+                <span>Gestion agricole</span>
+                <span class="breadcrumb-separator">/</span>
+                <strong>Parcelles</strong>
+            </div>
+
+            <div class="topbar-actions">
+                <span class="today-date" id="currentDate">Aujourd'hui</span>
+
+                <div class="user-profile">
+                    <div class="avatar" id="userAvatar">G</div>
+                    <div class="user-details">
+                        <strong id="userName">Agriculteur</strong>
+                        <span id="userRole">Agriculteur</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="parcels-main">
+        <header class="page-header">
+            <div>
+                <h1>Mes parcelles</h1>
+                <p class="page-subtitle">
+                    Gérez vos terrains agricoles et consultez leurs informations.
+                </p>
+            </div>
+
+            <button class="primary-button" id="openCreateModal">
+                <span>＋</span>
+                Ajouter une parcelle
+            </button>
+        </header>
+
+        <section class="parcel-overview">
+            <div class="overview-card">
+                <div class="overview-icon green-icon">▦</div>
+                <div>
+                    <span class="overview-label">Total des parcelles</span>
+                    <strong id="totalPlots">—</strong>
+                </div>
+            </div>
+
+            <div class="overview-card">
+                <div class="overview-icon blue-icon">⌖</div>
+                <div>
+                    <span class="overview-label">Surface totale</span>
+                    <strong id="totalArea">—</strong>
+                </div>
+            </div>
+
+            <div class="overview-card">
+                <div class="overview-icon orange-icon">♧</div>
+                <div>
+                    <span class="overview-label">Types de cultures</span>
+                    <strong id="cropTypes">—</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="parcels-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Liste des parcelles</h2>
+                    <p>Retrouvez et gérez toutes vos parcelles.</p>
+                </div>
+
+                <div class="parcel-search">
+                    <span>⌕</span>
+                    <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Rechercher une parcelle..."
+                            autocomplete="off"
+                    >
+                </div>
+            </div>
+
+            <div id="pageMessage" class="page-message" hidden></div>
+
+            <div id="loadingState" class="loading-state">
+                <div class="loader"></div>
+                <p>Chargement de vos parcelles...</p>
+            </div>
+
+            <div id="emptyState" class="empty-state" hidden>
+                <div class="empty-illustration">🌱</div>
+                <h3>Aucune parcelle pour le moment</h3>
+                <p>
+                    Commencez par ajouter votre première parcelle
+                    pour organiser votre exploitation agricole.
+                </p>
+                <button class="primary-button" id="emptyCreateButton">
+                    ＋ Ajouter ma première parcelle
+                </button>
+            </div>
+
+            <div id="noResultsState" class="empty-state compact-empty" hidden>
+                <h3>Aucun résultat</h3>
+                <p>Essayez avec un autre nom de parcelle.</p>
+            </div>
+
+            <div id="parcelsGrid" class="parcels-grid"></div>
+
+        </section>
+        </div>
+    </main>
+</div>
+
+
+<!-- Create / Edit Modal -->
+<div class="modal-overlay" id="parcelModal" hidden>
+    <div class="parcel-modal">
+
+        <div class="modal-header">
+            <div>
+                <span class="modal-eyebrow">GESTION AGRICOLE</span>
+                <h2 id="modalTitle">Ajouter une parcelle</h2>
+                <p>Renseignez les informations de votre terrain.</p>
+            </div>
+
+            <button type="button" class="close-modal" id="closeModal"
+                    aria-label="Fermer">×</button>
+        </div>
+
+        <form id="parcelForm">
+
+            <input type="hidden" id="plotId">
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+                    <label for="plotName">Nom de la parcelle *</label>
+                    <input
+                            type="text"
+                            id="plotName"
+                            maxlength="100"
+                            placeholder="Ex : Oliveraie Nord"
+                            required
+                    >
+                    <small class="field-error" id="nameError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="plotArea">Surface (hectares)</label>
+                    <input
+                            type="number"
+                            id="plotArea"
+                            min="0"
+                            step="0.01"
+                            placeholder="Ex : 2.5"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="cropType">Type de culture</label>
+                    <input
+                            type="text"
+                            id="cropType"
+                            maxlength="100"
+                            placeholder="Ex : Olivier"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="soilType">Type de sol</label>
+                    <input
+                            type="text"
+                            id="soilType"
+                            maxlength="100"
+                            placeholder="Ex : Argileux"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="growthStage">Stade de croissance</label>
+                    <input
+                            type="text"
+                            id="growthStage"
+                            maxlength="100"
+                            placeholder="Ex : Croissance"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="plantingDate">Date de plantation</label>
+                    <input type="date" id="plantingDate">
+                </div>
+
+                <div class="form-group">
+                    <label for="latitude">Latitude</label>
+                    <input
+                            type="number"
+                            id="latitude"
+                            min="-90"
+                            max="90"
+                            step="any"
+                            placeholder="Ex : 34.7406"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="longitude">Longitude</label>
+                    <input
+                            type="number"
+                            id="longitude"
+                            min="-180"
+                            max="180"
+                            step="any"
+                            placeholder="Ex : 10.7603"
+                    >
+                </div>
+
+            </div>
+
+            <div class="form-message" id="formMessage" hidden></div>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-button" id="cancelModal">
+                    Annuler
+                </button>
+
+                <button type="submit" class="primary-button" id="savePlotButton">
+                    Enregistrer la parcelle
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+
+<!-- Delete Confirmation -->
+<div class="modal-overlay" id="deleteModal" hidden>
+    <div class="delete-modal">
+        <div class="delete-icon">!</div>
+        <h2>Supprimer cette parcelle ?</h2>
+        <p>
+            Cette action supprimera la parcelle sélectionnée.
+            Voulez-vous vraiment continuer ?
+        </p>
+
+        <div class="modal-actions">
+            <button class="secondary-button" id="cancelDelete">
+                Annuler
+            </button>
+            <button class="danger-button" id="confirmDelete">
+                Supprimer
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="js/shell.js?v=20261206_hdr"></script>
+    <script src="js/api.js"></script>
+<script src="js/parcels.js"></script>
+</body>
+</html>

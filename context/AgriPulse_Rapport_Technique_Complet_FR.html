@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Rapport technique complet du projet AgriPulse : fiche technique, architecture distribuée, services, API, base de données, IA et déploiement.">
+<title>AgriPulse — Rapport technique complet</title>
+<style>
+:root{
+  --ink:#172522;--muted:#65746e;--line:#dce6df;--paper:#ffffff;--bg:#f2f6f3;
+  --green:#176b4a;--green2:#23865e;--pale:#e8f4ed;--blue:#28659b;--bluep:#eaf2fa;
+  --gold:#986b19;--goldp:#faf2df;--violet:#7650a5;--violetp:#f1ebf9;--red:#a44943;--redp:#faecea;
+  --shadow:0 16px 44px rgba(24,56,39,.08);--radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.68}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+.shell{max-width:1240px;margin:auto;padding:28px 24px 70px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#103e2e,#176b4a 58%,#2d8c65);color:white;border-radius:28px;padding:54px 56px;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:410px;height:410px;border:1px solid rgba(255,255,255,.18);border-radius:50%;right:-90px;top:-190px;box-shadow:0 0 0 38px rgba(255,255,255,.045),0 0 0 78px rgba(255,255,255,.035)}
+.kicker{text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;font-weight:800;opacity:.82}
+h1{font-size:clamp(2.4rem,5vw,4.5rem);line-height:1.02;margin:16px 0 14px;letter-spacing:-.045em}
+.hero p{font-size:1.12rem;max-width:780px;color:#e6f4eb;margin:0}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-size:.78rem;font-weight:750;background:#ffffff20;border:1px solid #ffffff40;color:white}
+.layout{display:grid;grid-template-columns:265px minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}
+aside{position:sticky;top:18px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);max-height:calc(100vh - 36px);overflow:auto}
+aside h2{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:4px 8px 12px}
+aside a{display:block;padding:7px 9px;border-radius:9px;color:#42534a;font-size:.87rem;line-height:1.4}
+aside a:hover{background:var(--pale);text-decoration:none;color:var(--green)}
+main{min-width:0}
+section{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:34px 38px;margin-bottom:20px;box-shadow:var(--shadow);scroll-margin-top:20px}
+h2.section-title{font-size:1.72rem;line-height:1.2;margin:0 0 18px;letter-spacing:-.025em;color:#153e2e}
+h3{font-size:1.16rem;margin:28px 0 10px;color:#245d43}
+h4{font-size:1rem;margin:20px 0 8px;color:#2e4c3e}
+p{margin:9px 0}
+.lead{font-size:1.06rem;color:#42534a}
+.small{font-size:.88rem;color:var(--muted)}
+.note{border-left:4px solid var(--green2);background:var(--pale);padding:14px 17px;border-radius:0 12px 12px 0;margin:18px 0;color:#234b38}
+.note.gold{border-left-color:#c18b2a;background:var(--goldp);color:#614716}
+.note.blue{border-left-color:var(--blue);background:var(--bluep);color:#254b6d}
+.note.red{border-left-color:var(--red);background:var(--redp);color:#713b36}
+.grid{display:grid;gap:14px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{border:1px solid var(--line);border-radius:14px;padding:17px;background:#fff}
+.card h3,.card h4{margin:0 0 7px}.card p{margin:5px 0}.card.green{background:var(--pale);border-color:#cbe3d4}.card.blue{background:var(--bluep);border-color:#d5e5f3}.card.gold{background:var(--goldp);border-color:#eee0bc}.card.violet{background:var(--violetp);border-color:#e3d8f0}
+.tag{display:inline-block;border-radius:999px;padding:3px 9px;font-size:.72rem;font-weight:800;letter-spacing:.02em;background:#edf2ee;color:#47584e;margin:2px 3px 2px 0}.tag.core{background:#def1e5;color:#176343}.tag.optional{background:#f8efd8;color:#805912}.tag.ai{background:#eee5f8;color:#684693}
+table{width:100%;border-collapse:collapse;margin:15px 0 20px;font-size:.91rem}th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}th{background:#f3f7f4;color:#315140;font-weight:800}tr:last-child td{border-bottom:0}
+ul,ol{padding-left:22px;margin:9px 0}li{margin:5px 0}
+.code{background:#15251e;color:#e4f4e9;border-radius:12px;padding:17px 19px;overflow:auto;font: .87rem/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
+.diagram{border:1px solid var(--line);border-radius:15px;background:linear-gradient(180deg,#fbfdfb,#f5f8f5);padding:12px;margin:18px 0;overflow:auto}
+.diagram svg{display:block;width:100%;height:auto;min-width:700px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}.legend span{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.82rem}.dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.step{display:grid;grid-template-columns:42px 1fr;gap:13px;margin:16px 0;align-items:start}.num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--pale);color:var(--green);font-weight:850}.step strong{display:block;margin:2px 0 3px}
+.footer{color:var(--muted);text-align:center;font-size:.84rem;padding:18px}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin:0 0 14px}.btn{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 13px;font-weight:750;color:#315140;cursor:pointer}.btn:hover{background:var(--pale)}
+hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+@media(max-width:980px){.layout{grid-template-columns:1fr}aside{position:relative;top:auto;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}aside h2{grid-column:1/-1}.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.shell{padding:12px 10px 40px}.hero{padding:34px 25px;border-radius:20px}section{padding:24px 19px}.grid.two,.grid.three,.grid.four{grid-template-columns:1fr}aside{grid-template-columns:1fr 1fr}h2.section-title{font-size:1.45rem}.actions{justify-content:stretch}.btn{flex:1}}
+@media print{body{background:white}.shell{max-width:none;padding:0}.hero{border-radius:0;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}.layout{display:block;margin:0}aside,.actions{display:none!important}section{box-shadow:none;border:0;border-radius:0;padding:24px 28px;margin:0;break-inside:avoid}section:not(:first-child){break-before:auto}.diagram{break-inside:avoid}.footer{padding:10px}a{color:inherit;text-decoration:none}.card,.note,.tag,.hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="actions"><button class="btn" onclick="window.print()">Imprimer / Exporter en PDF</button></div>
+  <header class="hero">
+    <div class="kicker">Rapport technique · Fiche de projet · Architecture système</div>
+    <h1>AgriPulse</h1>
+    <p>Plateforme web distribuée de gestion et de surveillance des parcelles agricoles, intégrant des capteurs virtuels, des données météorologiques réelles, une messagerie asynchrone et deux modèles d’intelligence artificielle spécialisés dans l’olivier.</p>
+    <div class="hero-meta">
+      <span class="pill">Java · Javalin</span><span class="pill">TCP Socket · JMS · JNDI</span><span class="pill">SQLite · JDBC</span><span class="pill">Python · FastAPI</span><span class="pill">Open-Meteo</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <h2>Sommaire</h2>
+      <a href="#s1">1. Synthèse du projet</a>
+      <a href="#s2">2. Problématique et objectifs</a>
+      <a href="#s3">3. Utilisateurs et périmètre</a>
+      <a href="#s4">4. Fonctionnalités</a>
+      <a href="#s5">5. Capteurs virtuels</a>
+      <a href="#s6">6. Stack technique</a>
+      <a href="#s7">7. Architecture globale</a>
+      <a href="#s8">8. Services applicatifs</a>
+      <a href="#s9">9. Communications distribuées</a>
+      <a href="#s10">10. API REST</a>
+      <a href="#s11">11. IA et FastAPI</a>
+      <a href="#s12">12. Base de données</a>
+      <a href="#s13">13. Scénarios de fonctionnement</a>
+      <a href="#s14">14. Déploiement</a>
+      <a href="#s15">15. Sécurité et fiabilité</a>
+      <a href="#s16">16. Organisation du code</a>
+      <a href="#s17">17. Tests et validation</a>
+      <a href="#s18">18. Plan de réalisation</a>
+      <a href="#s19">19. Limites et évolutions</a>
+      <a href="#s20">20. Conclusion</a>
+      <a href="#refs">Références techniques</a>
+    </aside>
+
+    <main>
+      <section id="s1">
+        <h2 class="section-title">1. Synthèse du projet</h2>
+        <p class="lead"><strong>AgriPulse</strong> est une plateforme web intelligente et distribuée destinée aux agriculteurs qui souhaitent gérer plusieurs parcelles indépendantes et surveiller leur état à partir d’une interface centralisée.</p>
+        <p>Chaque parcelle possède ses propres caractéristiques (localisation géographique, superficie, culture, type de sol et informations de plantation). Le système simule la collecte continue d’indicateurs agricoles grâce à quatre capteurs virtuels fixes par parcelle. Il récupère également les conditions météorologiques et les prévisions correspondant à la localisation de chaque parcelle via Open-Meteo.</p>
+        <p>Les données collectées sont enregistrées, confrontées à des règles agricoles configurées selon la culture et le contexte, puis utilisées pour déterminer un état global — <strong>Healthy</strong>, <strong>Warning</strong> ou <strong>Critical</strong> — et produire des alertes et des recommandations indicatives.</p>
+        <p>Le projet comprend en outre une fonctionnalité d’analyse d’images pour l’olivier : un modèle Python analyse les feuilles d’olivier et un second modèle analyse les branches d’olivier. Ces modèles ne sont pas présentés comme des détecteurs universels pour toutes les plantes.</p>
+        <div class="note"><strong>Principe directeur :</strong> conserver une architecture distribuée qui démontre les concepts du cours (TCP Socket, JMS et JNDI), tout en limitant le nombre de technologies et la complexité opérationnelle. Le Backend Java reste le centre de coordination du système.</div>
+        <div class="grid three">
+          <div class="card green"><h3>Surveillance</h3><p>Mesures simulées, météo réelle et historique de chaque parcelle.</p></div>
+          <div class="card blue"><h3>Communication distribuée</h3><p>TCP Socket pour les capteurs, JMS pour la diffusion d’événements et JNDI pour la recherche des ressources JMS nommées.</p></div>
+          <div class="card violet"><h3>Diagnostic assisté par IA</h3><p>Deux modèles spécialisés : feuilles d’olivier et branches d’olivier.</p></div>
+        </div>
+      </section>
+
+      <section id="s2">
+        <h2 class="section-title">2. Problématique et objectifs</h2>
+        <h3>2.1 Problématique</h3>
+        <p>Lorsqu’un agriculteur possède plusieurs parcelles, parfois situées dans des zones différentes, il peut être difficile de suivre régulièrement chacune d’elles, de relier les conditions locales à l’état des cultures et de détecter suffisamment tôt les situations inhabituelles.</p>
+        <ul>
+          <li>Suivi simultané de plusieurs parcelles dispersées.</li>
+          <li>Manque de mesures régulières sur l’humidité et la température du sol, l’humidité de l’air et la lumière.</li>
+          <li>Difficulté à relier les indicateurs agricoles aux conditions météorologiques locales.</li>
+          <li>Détection tardive des conditions susceptibles d’affecter les cultures.</li>
+          <li>Absence d’un espace centralisé regroupant l’historique, les alertes et les recommandations.</li>
+        </ul>
+        <h3>2.2 Objectifs généraux</h3>
+        <ul>
+          <li>Fournir une plateforme numérique unique pour gérer plusieurs parcelles indépendantes.</li>
+          <li>Associer automatiquement quatre capteurs virtuels fixes à chaque parcelle.</li>
+          <li>Simuler des mesures évoluant dans le temps et adaptées au contexte de la parcelle.</li>
+          <li>Récupérer les informations météorologiques selon les coordonnées géographiques de chaque parcelle.</li>
+          <li>Analyser les données, détecter les situations anormales et afficher l’état de la parcelle.</li>
+          <li>Diffuser les événements et alertes à l’aide d’une messagerie asynchrone.</li>
+          <li>Intégrer, pour les parcelles d’oliviers uniquement, deux modèles de diagnostic d’images développés en Python.</li>
+          <li>Mettre en pratique les notions d’applications réparties : sockets, middleware de messagerie, nommage et services Web.</li>
+        </ul>
+      </section>
+
+      <section id="s3">
+        <h2 class="section-title">3. Utilisateurs, unités de gestion et périmètre</h2>
+        <h3>3.1 Utilisateur cible</h3>
+        <div class="card"><h3>Agriculteur</h3><p>Utilisateur principal : il crée son compte, enregistre ses parcelles, renseigne leurs caractéristiques, suit les mesures et la météo, consulte les alertes et recommandations et, pour ses parcelles d’oliviers, soumet des images à l’analyse.</p></div>
+        <h3>3.2 La parcelle comme unité indépendante</h3>
+        <p>Une parcelle est une unité autonome dans le système. L’agriculteur peut enregistrer plusieurs parcelles sans devoir créer une exploitation principale ou une hiérarchie de sous-parcelles. Chaque parcelle conserve ses propres mesures, données météo, analyses, alertes et recommandations.</p>
+        <h3>3.3 Informations enregistrées pour une parcelle</h3>
+        <ul>
+          <li>Nom ou identifiant de la parcelle.</li><li>Coordonnées géographiques ou localisation.</li><li>Superficie.</li><li>Type de culture.</li><li>Type de sol.</li><li>Date de plantation, si disponible.</li><li>Stade de croissance, si disponible.</li><li>État agricole calculé par le système.</li>
+        </ul>
+        <div class="note gold"><strong>Décision fonctionnelle :</strong> l’agriculteur ne choisit pas les types de capteurs. Les quatre types sont fixes et identiques pour toutes les parcelles. Seules les valeurs simulées varient selon la parcelle et le temps.</div>
+      </section>
+
+      <section id="s4">
+        <h2 class="section-title">4. Fonctionnalités principales</h2>
+        <h3>4.1 Gestion des comptes</h3>
+        <ul><li>Création de compte, connexion et déconnexion.</li><li>Gestion des informations du compte.</li><li>Accès limité aux données appartenant à l’utilisateur connecté.</li></ul>
+        <h3>4.2 Gestion des parcelles</h3>
+        <ul><li>Ajouter, consulter, modifier et supprimer une parcelle.</li><li>Enregistrer localisation, superficie, culture et type de sol.</li><li>Afficher toutes les parcelles dans un tableau de bord global.</li><li>Ouvrir une page détaillée indépendante pour chaque parcelle.</li></ul>
+        <h3>4.3 Surveillance par capteurs virtuels</h3>
+        <p>Le système crée automatiquement les quatre capteurs à la création de chaque parcelle. Les mesures sont générées périodiquement par un moteur de simulation, puis envoyées au serveur central via TCP Socket.</p>
+        <h3>4.4 Intégration météorologique</h3>
+        <p>Le service météo interroge Open-Meteo à partir de la latitude et de la longitude de la parcelle. Les informations disponibles peuvent inclure la température de l’air, l’humidité relative, les précipitations, la probabilité de précipitation, le vent et les prévisions horaires ou quotidiennes selon les paramètres demandés.</p>
+        <h3>4.5 Analyse de l’état agricole</h3>
+        <p>Le moteur d’analyse combine les mesures des capteurs, les données météo et les caractéristiques de la parcelle. Il applique des règles explicites et configurables en fonction de la culture et du contexte.</p>
+        <table><thead><tr><th>État</th><th>Signification</th><th>Action de l’application</th></tr></thead><tbody>
+          <tr><td><span class="tag core">Healthy</span></td><td>Les indicateurs évalués se trouvent dans les limites définies.</td><td>Afficher un état normal et conserver l’historique.</td></tr>
+          <tr><td><span class="tag optional">Warning</span></td><td>Un ou plusieurs indicateurs nécessitent une attention.</td><td>Afficher un avertissement et une recommandation indicative.</td></tr>
+          <tr><td><span class="tag" style="background:#fae5e2;color:#9b3e37">Critical</span></td><td>Une condition dépasse un seuil critique configuré.</td><td>Générer une alerte prioritaire à vérifier.</td></tr>
+        </tbody></table>
+        <h3>4.6 Alertes</h3>
+        <p>Les alertes peuvent concerner une humidité du sol faible, une température élevée, des conditions météo défavorables, un épisode pluvieux à prendre en compte, l’absence de mesures d’un capteur ou des données incohérentes.</p>
+        <p>Chaque alerte peut enregistrer : parcelle concernée, type de problème, niveau de gravité, date de détection, valeur observée, seuil de référence et statut de traitement.</p>
+        <h3>4.7 Recommandations agricoles</h3>
+        <p>Les recommandations sont générées à partir de règles prédéfinies et des données disponibles. Exemples : vérifier le besoin d’irrigation lorsque l’humidité du sol est faible, surveiller la culture en cas de forte chaleur, tenir compte des prévisions de pluie avant une décision d’irrigation ou vérifier un capteur qui n’envoie plus de données.</p>
+        <div class="note red">Les recommandations sont indicatives. Elles ne remplacent pas le diagnostic d’un spécialiste agricole et ne déclenchent aucune commande physique d’irrigation.</div>
+        <h3>4.8 Tableau de bord</h3>
+        <ul><li>Nombre total de parcelles.</li><li>Nombre de parcelles Healthy, Warning et Critical.</li><li>Nombre d’alertes récentes.</li><li>Résumé météorologique.</li><li>Dernières mesures reçues.</li><li>Accès rapide aux détails de chaque parcelle.</li></ul>
+        <h3>4.9 Détails d’une parcelle</h3>
+        <p>La page d’une parcelle rassemble ses informations générales, sa localisation, la météo, les quatre mesures des capteurs, des graphiques historiques, son état global, les alertes, les recommandations et l’historique des mesures.</p>
+        <h3>4.10 Diagnostic d’images de l’olivier</h3>
+        <p>Pour une parcelle dont la culture est l’olivier, l’interface propose deux actions distinctes : <strong>Analyser une feuille d’olivier</strong> ou <strong>Analyser une branche d’olivier</strong>. Les résultats sont rattachés à la parcelle, à l’utilisateur, à l’image et au modèle employé.</p>
+      </section>
+
+      <section id="s5">
+        <h2 class="section-title">5. Capteurs virtuels et simulation</h2>
+        <p>Chaque parcelle reçoit automatiquement quatre capteurs virtuels fixes. Il n’existe pas d’écran permettant à l’agriculteur d’ajouter, supprimer ou choisir les types de capteurs.</p>
+        <div class="grid two">
+          <div class="card green"><h3>1. Soil Moisture</h3><p>Mesure simulée du taux d’humidité du sol.</p></div>
+          <div class="card blue"><h3>2. Soil Temperature</h3><p>Mesure simulée de la température du sol.</p></div>
+          <div class="card gold"><h3>3. Air Humidity</h3><p>Mesure simulée de l’humidité relative de l’air.</p></div>
+          <div class="card violet"><h3>4. Light Intensity</h3><p>Mesure simulée de l’intensité lumineuse.</p></div>
+        </div>
+        <h3>5.1 Principe de simulation</h3>
+        <p>Le moteur de simulation ne doit pas produire uniquement des nombres aléatoires sans cohérence. Les valeurs doivent varier de façon contrôlée en tenant compte, autant que possible, du type de culture, des caractéristiques de la parcelle, des conditions environnementales et du temps. L’objectif est de fournir des scénarios plausibles pour tester les mécanismes de surveillance ; les valeurs restent simulées et ne constituent pas des mesures agronomiques réelles.</p>
+        <h3>5.2 Organisation logique</h3>
+        <p>Chaque capteur est représenté par un nœud virtuel logique. Pour chaque parcelle, quatre nœuds envoient leurs mesures au serveur TCP central. Pour faciliter les tests, ces nœuds peuvent être lancés sur le même ordinateur sous forme de clients Java indépendants ; ils n’ont pas besoin d’être installés sur quatre appareils physiques.</p>
+        <h3>5.3 Exemple de message capteur</h3>
+        <div class="code">{
+  "plotId": 12,
+  "sensorType": "SOIL_MOISTURE",
+  "value": 32.5,
+  "unit": "%",
+  "timestamp": "2026-11-25T10:30:00"
+}</div>
+        <p class="small">Exemple de structure JSON illustrative. Le protocole TCP devra définir un cadrage des messages (par exemple une ligne JSON terminée par un saut de ligne) afin que le serveur puisse séparer correctement les messages successifs.</p>
+      </section>
+
+      <section id="s6">
+        <h2 class="section-title">6. Stack technique retenue</h2>
+        <table><thead><tr><th>Composant</th><th>Technologie</th><th>Rôle</th><th>Justification</th></tr></thead><tbody>
+          <tr><td>Frontend</td><td><strong>HTML / CSS / JavaScript</strong></td><td>Interface Web, Dashboard, parcelles, capteurs, alertes et diagnostic IA.</td><td>Technologies Web standard, simples à intégrer.</td></tr>
+          <tr><td>Backend</td><td><strong>Java + Javalin</strong></td><td>API REST et logique centrale de l’application.</td><td>Microframework léger pour définir les routes HTTP sans adopter tout l’écosystème Spring.</td></tr>
+          <tr><td>Database</td><td><strong>SQLite + JDBC</strong></td><td>Persistance des comptes, parcelles, mesures, alertes et analyses.</td><td>Base dans un fichier, sans serveur de base de données indépendant.</td></tr>
+          <tr><td>Communication capteurs</td><td><strong>TCP Socket</strong></td><td>Transmission des mesures des nœuds virtuels vers Java.</td><td>Communication directe et fiable au niveau transport.</td></tr>
+          <tr><td>Messaging</td><td><strong>JMS + ActiveMQ Artemis</strong></td><td>Publication et réception d’événements via Topic/Subscriber.</td><td>Découplage asynchrone entre producteurs et consommateurs.</td></tr>
+          <tr><td>Resource Discovery</td><td><strong>JNDI</strong></td><td>Recherche des ressources JMS configurées, comme ConnectionFactory et Topic.</td><td>Introduit le mécanisme de nommage des ressources distribuées ; complémentaire à JMS.</td></tr>
+          <tr><td>Service IA</td><td><strong>Python + FastAPI</strong></td><td>Exécution des deux modèles d’analyse d’images.</td><td>Conserve les modèles en Python et les expose à Java via HTTP.</td></tr>
+          <tr><td>Météo</td><td><strong>Open-Meteo API</strong></td><td>Conditions actuelles et prévisions par coordonnées.</td><td>API météo documentée avec réponse JSON et paramètres géographiques.</td></tr>
+          <tr><td>Version Control</td><td><strong>Git + GitHub</strong></td><td>Historique, branches, sauvegarde et collaboration.</td><td>Traçabilité des changements et partage du projet.</td></tr>
+        </tbody></table>
+        <div class="note blue"><strong>Choix volontaire de simplicité :</strong> le Backend est un seul projet Java modulaire avec Javalin, et non une collection de microservices. Le broker ActiveMQ et le service IA Python sont des processus séparés parce qu’ils ont des responsabilités et des mécanismes de communication distincts.</div>
+        <h3>6.1 Pourquoi Javalin ?</h3>
+        <p>Javalin est un framework Web léger pour Java/Kotlin. Il permet de définir les routes GET, POST, PUT et DELETE, de recevoir des données et de produire des réponses JSON. Il embarque un serveur HTTP et peut également servir des fichiers statiques ; un serveur Nginx supplémentaire n’est donc pas indispensable pour la première version. La version 7 requiert Java 17 ou plus.</p>
+        <h3>6.2 Pourquoi SQLite et JDBC ?</h3>
+        <p>SQLite est un moteur SQL embarqué, sans processus serveur séparé. La base de données est stockée dans un seul fichier. JDBC fournit depuis Java les opérations de connexion, de requête et de mise à jour. Ce choix limite l’installation et la configuration. Il est approprié à un prototype ou projet universitaire de taille maîtrisée ; PostgreSQL pourra être envisagé si le système évolue vers des accès concurrents ou une exploitation serveur plus importante.</p>
+      </section>
+
+      <section id="s7">
+        <h2 class="section-title">7. Architecture système globale</h2>
+        <p>L’architecture est organisée autour d’un Backend Java central. Les capteurs virtuels se connectent au serveur par TCP. Le Backend publie des événements dans ActiveMQ Artemis via JMS. Les ressources JMS sont obtenues par JNDI. Le Backend communique avec SQLite via JDBC, avec Open-Meteo via HTTP et avec le service Python via HTTP/REST.</p>
+        <div class="diagram">
+          <svg viewBox="0 0 1200 940" role="img" aria-label="Diagramme global de l'architecture AgriPulse">
+            <defs>
+              <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#5d7467"/></marker>
+              <marker id="arrBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3976a8"/></marker>
+              <marker id="arrPur" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#805bb0"/></marker>
+              <style>
+                .bx{stroke-width:2;rx:16}.tx{font:700 18px Inter,Arial,sans-serif;fill:#19392b}.sub{font:14px Inter,Arial,sans-serif;fill:#50645a}.cap{font:700 13px Inter,Arial,sans-serif;fill:#52685b}.line{fill:none;stroke:#5d7467;stroke-width:3;marker-end:url(#arr)}.lb{font:700 13px Inter,Arial,sans-serif;fill:#315d7e}.lineb{fill:none;stroke:#3976a8;stroke-width:3;marker-end:url(#arrBlue)}.linep{fill:none;stroke:#805bb0;stroke-width:3;marker-end:url(#arrPur)}
+              </style>
+            </defs>
+            <rect x="18" y="18" width="1164" height="138" rx="20" fill="#f3f8f4" stroke="#cbded0" stroke-width="2"/>
+            <text x="42" y="48" class="cap">COUCHE PRÉSENTATION</text>
+            <rect class="bx" x="70" y="68" width="420" height="66" fill="#e7f1fa" stroke="#9cbdd9"/><text x="280" y="96" text-anchor="middle" class="tx">Agriculteur / Navigateur Web</text><text x="280" y="119" text-anchor="middle" class="sub">HTML · CSS · JavaScript · Dashboard</text>
+            <rect class="bx" x="710" y="68" width="420" height="66" fill="#e7f1fa" stroke="#9cbdd9"/><text x="920" y="96" text-anchor="middle" class="tx">Javalin HTTP / REST API</text><text x="920" y="119" text-anchor="middle" class="sub">JSON · Authentification · Routes</text>
+            <path d="M490 101 H705" class="lineb"/><text x="596" y="88" text-anchor="middle" class="lb">HTTP / REST</text>
+
+            <rect x="18" y="184" width="1164" height="272" rx="20" fill="#fbfcfa" stroke="#d4e1d8" stroke-width="2"/>
+            <text x="42" y="214" class="cap">COUCHE APPLICATION — JAVA BACKEND CENTRAL</text>
+            <rect class="bx" x="50" y="238" width="250" height="78" fill="#e4f2e9" stroke="#8fbea0"/><text x="175" y="268" text-anchor="middle" class="tx">Gestion des parcelles</text><text x="175" y="292" text-anchor="middle" class="sub">Users · Plots · Permissions</text>
+            <rect class="bx" x="330" y="238" width="250" height="78" fill="#e4f2e9" stroke="#8fbea0"/><text x="455" y="268" text-anchor="middle" class="tx">Gestion des capteurs</text><text x="455" y="292" text-anchor="middle" class="sub">TCP Gateway · Sensor Data</text>
+            <rect class="bx" x="610" y="238" width="250" height="78" fill="#e4f2e9" stroke="#8fbea0"/><text x="735" y="268" text-anchor="middle" class="tx">Analyse agricole</text><text x="735" y="292" text-anchor="middle" class="sub">Rules · Healthy / Warning / Critical</text>
+            <rect class="bx" x="890" y="238" width="260" height="78" fill="#e4f2e9" stroke="#8fbea0"/><text x="1020" y="268" text-anchor="middle" class="tx">Alertes & recommandations</text><text x="1020" y="292" text-anchor="middle" class="sub">Événements · Historique</text>
+            <rect class="bx" x="190" y="344" width="350" height="82" fill="#eef3fb" stroke="#a8bddb"/><text x="365" y="375" text-anchor="middle" class="tx">Weather Integration Service</text><text x="365" y="399" text-anchor="middle" class="sub">Client HTTP · Open-Meteo</text>
+            <rect class="bx" x="650" y="344" width="350" height="82" fill="#f1eafa" stroke="#c2a9dc"/><text x="825" y="375" text-anchor="middle" class="tx">AI Integration Service</text><text x="825" y="399" text-anchor="middle" class="sub">Validation · Upload · Résultats</text>
+            <path d="M920 134 V174 H600 V232" class="line"/><text x="758" y="170" class="cap">Appels aux modules</text>
+            <path d="M300 278 H324 M580 278 H604 M860 278 H884" class="line"/>
+
+            <rect x="18" y="486" width="555" height="190" rx="20" fill="#fffaf0" stroke="#ead7ad" stroke-width="2"/>
+            <text x="42" y="516" class="cap">COUCHE CAPTEURS — NŒUDS VIRTUELS</text>
+            <rect class="bx" x="48" y="540" width="495" height="108" fill="#fbf1d9" stroke="#d7b86b"/><text x="295" y="570" text-anchor="middle" class="tx">4 nœuds logiques par parcelle</text><text x="295" y="596" text-anchor="middle" class="sub">Soil Moisture · Soil Temperature</text><text x="295" y="619" text-anchor="middle" class="sub">Air Humidity · Light Intensity</text>
+            <path d="M295 540 V470 H455 V322" class="line"/><text x="310" y="460" class="cap">TCP Socket</text>
+
+            <rect x="625" y="486" width="557" height="190" rx="20" fill="#f4f0fa" stroke="#d8c9e8" stroke-width="2"/>
+            <text x="649" y="516" class="cap">MESSAGERIE — JMS + ACTIVE MQ ARTEMIS</text>
+            <rect class="bx" x="658" y="540" width="490" height="108" fill="#eee6f8" stroke="#bba4d3"/><text x="903" y="570" text-anchor="middle" class="tx">Topic / Subscribers</text><text x="903" y="596" text-anchor="middle" class="sub">Événements de mesures · Alertes</text><text x="903" y="619" text-anchor="middle" class="sub">JNDI : lookup ConnectionFactory / Topic</text>
+            <path d="M735 322 V474 H905 V534" class="linep"/><text x="754" y="461" class="cap">JMS Producer</text>
+            <path d="M903 540 V470 H1020 V322" class="linep"/><text x="1030" y="459" class="cap">Subscriber</text>
+
+            <rect x="18" y="706" width="1164" height="210" rx="20" fill="#f5f8fb" stroke="#cbdce9" stroke-width="2"/>
+            <text x="42" y="736" class="cap">COUCHE DONNÉES ET SERVICES EXTERNES</text>
+            <rect class="bx" x="55" y="765" width="270" height="105" fill="#e8f0f7" stroke="#a8bfd2"/><text x="190" y="800" text-anchor="middle" class="tx">SQLite Database</text><text x="190" y="826" text-anchor="middle" class="sub">JDBC · fichier agripulse.db</text>
+            <rect class="bx" x="465" y="765" width="270" height="105" fill="#e8f0f7" stroke="#a8bfd2"/><text x="600" y="800" text-anchor="middle" class="tx">Open-Meteo API</text><text x="600" y="826" text-anchor="middle" class="sub">Météo par latitude / longitude</text>
+            <rect class="bx" x="875" y="765" width="270" height="105" fill="#f1eafa" stroke="#c2a9dc"/><text x="1010" y="800" text-anchor="middle" class="tx">Python AI Service</text><text x="1010" y="826" text-anchor="middle" class="sub">FastAPI · 2 modèles Olivier</text>
+            <path d="M175 426 V690 H190 V759" class="line"/><text x="185" y="687" class="cap">JDBC</text>
+            <path d="M365 426 V690 H600 V759" class="lineb"/><text x="480" y="687" class="lb">HTTP</text>
+            <path d="M825 426 V690 H1010 V759" class="linep"/><text x="900" y="687" class="cap">HTTP / REST</text>
+          </svg>
+        </div>
+        <div class="legend"><span><i class="dot" style="background:#9fc3df"></i> Interface / API</span><span><i class="dot" style="background:#8fbea0"></i> Services Java</span><span><i class="dot" style="background:#d7b86b"></i> Capteurs virtuels</span><span><i class="dot" style="background:#bba4d3"></i> Messagerie / IA</span></div>
+        <div class="note gold"><strong>Lecture du diagramme :</strong> les modules de gestion, d’analyse et de présentation restent dans une seule application Java modulaire. ActiveMQ Artemis et le service Python sont des processus distincts. SQLite est un fichier utilisé par le Backend Java ; il n’est pas un serveur réseau.</div>
+      </section>
+
+      <section id="s8">
+        <h2 class="section-title">8. Services et responsabilités applicatives</h2>
+        <table><thead><tr><th>Service / module</th><th>Responsabilités</th><th>Entrées / sorties principales</th></tr></thead><tbody>
+          <tr><td><strong>Authentication Service</strong></td><td>Inscription, connexion, vérification des droits et association des données à l’utilisateur.</td><td>Identifiants utilisateur → session ou jeton selon l’implémentation.</td></tr>
+          <tr><td><strong>Plot Management</strong></td><td>CRUD des parcelles, informations de culture, coordonnées et propriété.</td><td>Formulaire Web ↔ SQLite.</td></tr>
+          <tr><td><strong>Sensor Management</strong></td><td>Enregistrement des quatre capteurs et réception/validation des mesures.</td><td>TCP Socket → mesures validées.</td></tr>
+          <tr><td><strong>Agricultural Analysis</strong></td><td>Application de règles et calcul de l’état de la parcelle.</td><td>Mesures + météo + culture → état et événement.</td></tr>
+          <tr><td><strong>Alert Service</strong></td><td>Création, classement et suivi des alertes.</td><td>Événement d’analyse → alerte persistée.</td></tr>
+          <tr><td><strong>Recommendation Service</strong></td><td>Génération de conseils simples et explicables à partir de règles.</td><td>État + contexte → recommandations.</td></tr>
+          <tr><td><strong>Weather Integration</strong></td><td>Appel Open-Meteo, conversion des réponses et gestion des erreurs.</td><td>Coordonnées → données météo JSON normalisées.</td></tr>
+          <tr><td><strong>AI Integration</strong></td><td>Vérification de la parcelle, transmission d’image à FastAPI et sauvegarde du résultat.</td><td>Image + type d’analyse → résultat du modèle.</td></tr>
+          <tr><td><strong>Dashboard / History</strong></td><td>Préparation des vues agrégées et récupération des historiques.</td><td>SQLite → DTO/JSON pour le Frontend.</td></tr>
+        </tbody></table>
+        <p class="small">Ces services sont des modules logiques du même Backend Java. Ils ne nécessitent pas chacun un serveur, un port ou un déploiement distinct.</p>
+      </section>
+
+      <section id="s9">
+        <h2 class="section-title">9. Communications distribuées : TCP, REST, JMS et JNDI</h2>
+        <h3>9.1 Vue récapitulative</h3>
+        <table><thead><tr><th>Source</th><th>Destination</th><th>Technologie</th><th>Objectif</th></tr></thead><tbody>
+          <tr><td>Navigateur Web</td><td>Backend Java / Javalin</td><td>HTTP / REST / JSON</td><td>CRUD, Dashboard, mesures, alertes et dépôt d’images.</td></tr>
+          <tr><td>Virtual Sensor Nodes</td><td>TCP Sensor Gateway Java</td><td>TCP Socket</td><td>Transmission périodique des mesures.</td></tr>
+          <tr><td>Modules Java producteurs</td><td>ActiveMQ Artemis</td><td>JMS Producer</td><td>Publication d’événements de mesures ou d’alertes.</td></tr>
+          <tr><td>ActiveMQ Artemis</td><td>Modules Java abonnés</td><td>JMS Topic / Subscriber</td><td>Diffusion asynchrone aux abonnés.</td></tr>
+          <tr><td>Client JMS Java</td><td>Ressources nommées JMS</td><td>JNDI Lookup</td><td>Obtenir la ConnectionFactory et les destinations configurées.</td></tr>
+          <tr><td>Backend Java</td><td>FastAPI Python</td><td>HTTP / REST</td><td>Envoyer les images et recevoir les prédictions.</td></tr>
+          <tr><td>Backend Java</td><td>Open-Meteo</td><td>HTTP / REST</td><td>Récupérer les données météo par coordonnées.</td></tr>
+          <tr><td>Backend Java</td><td>SQLite</td><td>JDBC / SQL</td><td>Persistance des données applicatives.</td></tr>
+        </tbody></table>
+        <h3>9.2 TCP Socket — transport des mesures</h3>
+        <p>Un serveur TCP est hébergé par le Backend Java. Les nœuds virtuels ouvrent des connexions clientes et envoient leurs mesures. Le serveur identifie la parcelle, le type de capteur, la valeur, l’unité et l’horodatage, puis valide les champs avant l’enregistrement.</p>
+        <p>Le protocole applicatif doit définir le format et les frontières des messages. Pour la première version, un objet JSON par ligne (terminé par <code>\n</code>) est une convention simple à implémenter et à tester.</p>
+        <h3>9.3 JMS + ActiveMQ Artemis — diffusion asynchrone</h3>
+        <p>JMS est l’API de messagerie utilisée par les composants Java. ActiveMQ Artemis est le broker qui reçoit et distribue les messages. Le producteur publie un événement sur un Topic ; les Subscribers enregistrés reçoivent chacun une copie du message publié pendant leur abonnement.</p>
+        <div class="grid two">
+          <div class="card violet"><h3>Producer</h3><p>Par exemple, Sensor Management publie un événement après validation d’une mesure.</p></div>
+          <div class="card blue"><h3>Subscribers</h3><p>Analysis Service et un éventuel moniteur peuvent recevoir le même événement sans appel direct du producteur à chaque consommateur.</p></div>
+        </div>
+        <p>Destinations proposées pour le projet :</p>
+        <ul><li><code>topic/sensor-events</code> : événements de mesures et de statut des capteurs.</li><li><code>topic/agri-alerts</code> : alertes générées après analyse.</li></ul>
+        <p class="small">Ces noms sont des conventions de conception à configurer de manière identique côté broker et client. Le choix d’un Topic correspond au besoin de publication/abonnement. Si un traitement devait être distribué à un seul consommateur parmi plusieurs workers, une Queue serait plus adaptée.</p>
+        <h3>9.4 JNDI — recherche des ressources JMS</h3>
+        <div class="note gold"><strong>Distinction essentielle :</strong> JNDI ne remplace ni JMS ni ActiveMQ Artemis. JNDI est une API de nommage et de recherche. JMS définit l’accès à la messagerie, Artemis héberge le broker, et JNDI permet au client d’obtenir les objets administrés par leur nom.</div>
+        <p>Dans cette architecture, JNDI sert à rechercher notamment :</p>
+        <ul><li><code>ConnectionFactory</code> : objet qui permet au client de créer une connexion au broker.</li><li><code>Topic</code> : destination de publication/abonnement, par exemple <code>topic/sensor-events</code>.</li></ul>
+        <p><strong>Précision sur Artemis :</strong> le mode JNDI documenté par ActiveMQ Artemis est une implémentation côté client configurée par des propriétés. Artemis ne fournit pas nécessairement un serveur JNDI autonome : le contexte client construit les objets JMS à partir de sa configuration. Il existe également un mode d’instanciation directe des ressources JMS sans JNDI, mais le projet conserve JNDI pour matérialiser le mécanisme de nommage étudié.</p>
+        <p>Le fichier de configuration JNDI doit indiquer la fabrique de contexte initial, la connexion vers le broker et les liaisons nommées du type <code>connectionFactory...</code> et <code>topic...</code>. Les identifiants, adresses et paramètres d’environnement doivent être externalisés et ne pas être codés en dur dans les classes métier.</p>
+      </section>
+
+      <section id="s10">
+        <h2 class="section-title">10. Conception des API REST</h2>
+        <p>Le Frontend communique uniquement avec le Backend Java. Les routes ci-dessous constituent une proposition de contrat API à implémenter ; elles ne sont pas présentées comme déjà disponibles.</p>
+        <h3>10.1 API Java / Javalin</h3>
+        <table><thead><tr><th>Méthode</th><th>Endpoint</th><th>Fonction</th></tr></thead><tbody>
+          <tr><td>POST</td><td><code>/api/v1/auth/register</code></td><td>Créer un compte.</td></tr>
+          <tr><td>POST</td><td><code>/api/v1/auth/login</code></td><td>Authentifier l’utilisateur.</td></tr>
+          <tr><td>GET</td><td><code>/api/v1/plots</code></td><td>Obtenir les parcelles de l’utilisateur connecté.</td></tr>
+          <tr><td>POST</td><td><code>/api/v1/plots</code></td><td>Créer une parcelle et ses quatre capteurs fixes.</td></tr>
+          <tr><td>GET</td><td><code>/api/v1/plots/{id}</code></td><td>Consulter les détails d’une parcelle.</td></tr>
+          <tr><td>PUT</td><td><code>/api/v1/plots/{id}</code></td><td>Mettre à jour les informations d’une parcelle.</td></tr>
+          <tr><td>DELETE</td><td><code>/api/v1/plots/{id}</code></td><td>Supprimer une parcelle selon les règles de conservation définies.</td></tr>
+          <tr><td>GET</td><td><code>/api/v1/plots/{id}/sensors</code></td><td>Obtenir les quatre capteurs associés.</td></tr>
+          <tr><td>GET</td><td><code>/api/v1/plots/{id}/readings</code></td><td>Consulter l’historique des mesures.</td></tr>
+          <tr><td>GET</td><td><code>/api/v1/plots/{id}/weather</code></td><td>Consulter les données météo récupérées.</td></tr>
+          <tr><td>GET</td><td><code>/api/v1/plots/{id}/analysis</code></td><td>Obtenir l’état et les résultats d’analyse.</td></tr>
+          <tr><td>GET</td><td><code>/api/v1/alerts</code></td><td>Lister les alertes de l’utilisateur.</td></tr>
+          <tr><td>GET</td><td><code>/api/v1/recommendations</code></td><td>Lister les recommandations.</td></tr>
+          <tr><td>POST</td><td><code>/api/v1/plots/{id}/disease-analysis/leaf</code></td><td>Soumettre une image de feuille d’olivier.</td></tr>
+          <tr><td>POST</td><td><code>/api/v1/plots/{id}/disease-analysis/branch</code></td><td>Soumettre une image de branche d’olivier.</td></tr>
+        </tbody></table>
+        <h3>10.2 Format d’échange</h3>
+        <p>Les réponses REST utilisent JSON. Les erreurs doivent retourner un code HTTP adapté et un message compréhensible. Les images envoyées à l’API Java utilisent un formulaire multipart ; Java transmet ensuite le fichier au service Python.</p>
+        <div class="code">{
+  "plotId": 12,
+  "status": "WARNING",
+  "updatedAt": "2026-11-25T10:30:00",
+  "summary": "Soil moisture below configured threshold"
+}</div>
+      </section>
+
+      <section id="s11">
+        <h2 class="section-title">11. Service d’intelligence artificielle — Python + FastAPI</h2>
+        <h3>11.1 Périmètre exact des modèles</h3>
+        <div class="grid two">
+          <div class="card violet"><h3>Olive Leaf Disease Detection</h3><p>Analyse une image de feuille d’olivier et prédit une classe parmi celles apprises par ce modèle.</p></div>
+          <div class="card violet"><h3>Olive Branch Disease Detection</h3><p>Analyse une image de branche d’olivier et prédit une classe parmi celles apprises par ce modèle.</p></div>
+        </div>
+        <div class="note red"><strong>Limite de domaine :</strong> les deux modèles sont spécialisés dans l’olivier. AgriPulse ne doit pas proposer ces fonctions pour une parcelle de tomate, de vigne ou d’une autre culture. Le résultat ne doit pas prétendre reconnaître des maladies ou espèces absentes des classes d’entraînement.</div>
+        <h3>11.2 Rôle de FastAPI</h3>
+        <p>FastAPI expose les modèles Python sous forme de service HTTP. Il reçoit une image, vérifie le type de requête, applique le prétraitement attendu par le modèle, exécute l’inférence et retourne un résultat structuré en JSON. Les modèles restent en Python ; ils ne sont pas réécrits en Java.</p>
+        <h3>11.3 Endpoints Python proposés</h3>
+        <table><thead><tr><th>Méthode</th><th>Endpoint</th><th>Rôle</th></tr></thead><tbody>
+          <tr><td>POST</td><td><code>/api/v1/ai/olive-leaf/predict</code></td><td>Analyser une feuille d’olivier.</td></tr>
+          <tr><td>POST</td><td><code>/api/v1/ai/olive-branch/predict</code></td><td>Analyser une branche d’olivier.</td></tr>
+          <tr><td>GET</td><td><code>/health</code></td><td>Vérifier la disponibilité du service.</td></tr>
+        </tbody></table>
+        <h3>11.4 Exemple de résultat</h3>
+        <div class="code">{
+  "model": "olive_leaf_model",
+  "predicted_class": "Example_Disease",
+  "confidence": 0.94
+}</div>
+        <p class="small">Exemple illustratif uniquement. Le nom exact des classes, le score et la signification de la confiance doivent refléter les sorties réelles du modèle. Si le modèle ne fournit pas un score calibré, le champ confidence ne doit pas être interprété comme une probabilité médicale ou agronomique certaine.</p>
+        <h3>11.5 Flux de traitement</h3>
+        <div class="step"><div class="num">1</div><div><strong>Sélection de la parcelle</strong>L’utilisateur ouvre les détails d’une parcelle identifiée comme oliveraie.</div></div>
+        <div class="step"><div class="num">2</div><div><strong>Envoi de l’image au Backend Java</strong>Le Backend vérifie le propriétaire, la parcelle, le type d’image et le type de culture.</div></div>
+        <div class="step"><div class="num">3</div><div><strong>Appel FastAPI</strong>Le module AI Java transmet le fichier à l’endpoint correspondant.</div></div>
+        <div class="step"><div class="num">4</div><div><strong>Inférence Python</strong>FastAPI sélectionne le modèle feuille ou branche et exécute le prétraitement et la prédiction.</div></div>
+        <div class="step"><div class="num">5</div><div><strong>Persistance et affichage</strong>Java enregistre la référence de l’image et le résultat, puis la page de la parcelle affiche le diagnostic.</div></div>
+        <h3>11.6 Gestion des images</h3>
+        <p>Les fichiers sont stockés dans un répertoire local dédié pendant la première version. SQLite conserve le nom, le chemin, le type, la date, l’utilisateur, la parcelle et la référence du résultat. Les fichiers doivent être vérifiés (taille, extension et type réel) avant traitement.</p>
+      </section>
+
+      <section id="s12">
+        <h2 class="section-title">12. Base de données — SQLite + JDBC</h2>
+        <p>La base de données principale est un fichier local, par exemple <code>data/agripulse.db</code>. Le Backend Java y accède via JDBC et des requêtes SQL paramétrées. Le Frontend, les capteurs et le service Python ne se connectent pas directement à cette base.</p>
+        <h3>12.1 Tables proposées</h3>
+        <table><thead><tr><th>Table</th><th>Rôle</th><th>Champs principaux (indicatifs)</th></tr></thead><tbody>
+          <tr><td><code>users</code></td><td>Comptes</td><td>id, name, email, password_hash, created_at</td></tr>
+          <tr><td><code>plots</code></td><td>Parcelles</td><td>id, user_id, name, latitude, longitude, area, crop_type, soil_type, planting_date, growth_stage</td></tr>
+          <tr><td><code>sensors</code></td><td>Quatre capteurs fixes par parcelle</td><td>id, plot_id, sensor_type, unit, active</td></tr>
+          <tr><td><code>sensor_readings</code></td><td>Mesures historiques</td><td>id, sensor_id, value, measured_at</td></tr>
+          <tr><td><code>weather_data</code></td><td>Réponses météo normalisées</td><td>id, plot_id, temperature, humidity, precipitation, wind_speed, observed_at</td></tr>
+          <tr><td><code>analysis_results</code></td><td>État calculé de la parcelle</td><td>id, plot_id, status, summary, analyzed_at</td></tr>
+          <tr><td><code>alerts</code></td><td>Alertes</td><td>id, plot_id, type, severity, observed_value, threshold_value, status, created_at</td></tr>
+          <tr><td><code>recommendations</code></td><td>Conseils issus des règles</td><td>id, plot_id, alert_id, message, created_at</td></tr>
+          <tr><td><code>uploaded_images</code></td><td>Métadonnées des images</td><td>id, plot_id, user_id, file_path, image_type, uploaded_at</td></tr>
+          <tr><td><code>disease_analyses</code></td><td>Résultats IA</td><td>id, image_id, model_name, predicted_class, confidence, analyzed_at</td></tr>
+        </tbody></table>
+        <h3>12.2 Relations principales</h3>
+        <div class="diagram">
+          <svg viewBox="0 0 1000 580" role="img" aria-label="Relations principales des tables SQLite">
+            <defs><marker id="dbarr" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#6b8274"/></marker></defs>
+            <style>.dbx{fill:#fff;stroke:#8fb59c;stroke-width:2;rx:12}.dbh{font:700 16px Arial;fill:#1c563b}.dbt{font:13px Arial;fill:#52665a}.dbline{fill:none;stroke:#6b8274;stroke-width:2;marker-end:url(#dbarr)}.dbrel{font:12px Arial;fill:#6b8274}</style>
+            <rect class="dbx" x="35" y="35" width="220" height="100"/><text class="dbh" x="55" y="64">users</text><text class="dbt" x="55" y="89">PK id</text><text class="dbt" x="55" y="111">email · password_hash</text>
+            <rect class="dbx" x="385" y="35" width="245" height="125"/><text class="dbh" x="405" y="64">plots</text><text class="dbt" x="405" y="89">PK id · FK user_id</text><text class="dbt" x="405" y="111">crop · location · soil</text><text class="dbt" x="405" y="133">area · planting data</text>
+            <rect class="dbx" x="745" y="35" width="220" height="100"/><text class="dbh" x="765" y="64">sensors</text><text class="dbt" x="765" y="89">PK id · FK plot_id</text><text class="dbt" x="765" y="111">sensor_type · unit</text>
+            <rect class="dbx" x="745" y="245" width="220" height="110"/><text class="dbh" x="765" y="274">sensor_readings</text><text class="dbt" x="765" y="299">PK id · FK sensor_id</text><text class="dbt" x="765" y="321">value · measured_at</text>
+            <rect class="dbx" x="385" y="245" width="245" height="110"/><text class="dbh" x="405" y="274">analysis_results</text><text class="dbt" x="405" y="299">PK id · FK plot_id</text><text class="dbt" x="405" y="321">status · analyzed_at</text>
+            <rect class="dbx" x="35" y="245" width="220" height="110"/><text class="dbh" x="55" y="274">alerts</text><text class="dbt" x="55" y="299">PK id · FK plot_id</text><text class="dbt" x="55" y="321">severity · status</text>
+            <rect class="dbx" x="35" y="430" width="220" height="110"/><text class="dbh" x="55" y="459">recommendations</text><text class="dbt" x="55" y="484">PK id · FK plot_id</text><text class="dbt" x="55" y="506">message · created_at</text>
+            <rect class="dbx" x="385" y="430" width="245" height="110"/><text class="dbh" x="405" y="459">uploaded_images</text><text class="dbt" x="405" y="484">PK id · FK plot_id/user_id</text><text class="dbt" x="405" y="506">file_path · image_type</text>
+            <rect class="dbx" x="745" y="430" width="220" height="110"/><text class="dbh" x="765" y="459">disease_analyses</text><text class="dbt" x="765" y="484">PK id · FK image_id</text><text class="dbt" x="765" y="506">model · class · confidence</text>
+            <path class="dbline" d="M255 85 H378"/><text class="dbrel" x="295" y="75">1 — N</text>
+            <path class="dbline" d="M630 95 H738"/><text class="dbrel" x="665" y="84">1 — 4</text>
+            <path class="dbline" d="M855 135 V238"/><text class="dbrel" x="867" y="195">1 — N</text>
+            <path class="dbline" d="M500 160 V238"/><text class="dbrel" x="512" y="205">1 — N</text>
+            <path class="dbline" d="M385 300 H262"/><text class="dbrel" x="305" y="289">1 — N</text>
+            <path class="dbline" d="M145 355 V423"/><text class="dbrel" x="157" y="393">1 — N</text>
+            <path class="dbline" d="M630 485 H738"/><text class="dbrel" x="666" y="474">1 — 1/N</text>
+            <path class="dbline" d="M500 160 V410 H500 V423"/><text class="dbrel" x="512" y="395">1 — N</text>
+          </svg>
+        </div>
+        <p class="small">Schéma conceptuel simplifié. Les clés étrangères, index, contraintes d’unicité et règles de suppression devront être définis dans le script SQL. Chaque parcelle doit avoir exactement une occurrence de chacun des quatre types de capteurs.</p>
+        <h3>12.3 Règles de persistance</h3>
+        <ul><li>Utiliser des clés étrangères et activer leur contrôle dans SQLite.</li><li>Utiliser des requêtes préparées JDBC pour éviter les injections SQL.</li><li>Créer un index sur les identifiants et dates utilisés pour consulter l’historique.</li><li>Conserver les images dans le système de fichiers ; stocker leurs métadonnées et chemins dans SQLite.</li><li>Créer les quatre capteurs lors de la création d’une parcelle dans une même transaction.</li></ul>
+      </section>
+
+      <section id="s13">
+        <h2 class="section-title">13. Scénarios de fonctionnement de bout en bout</h2>
+        <h3>13.1 Création et surveillance d’une parcelle</h3>
+        <div class="step"><div class="num">1</div><div><strong>Inscription / connexion</strong>L’agriculteur ouvre une session sur l’interface Web.</div></div>
+        <div class="step"><div class="num">2</div><div><strong>Création de la parcelle</strong>Il renseigne le nom, la localisation, la superficie, la culture et le type de sol.</div></div>
+        <div class="step"><div class="num">3</div><div><strong>Création automatique des capteurs</strong>Java enregistre quatre capteurs de types fixes pour cette parcelle.</div></div>
+        <div class="step"><div class="num">4</div><div><strong>Simulation et transmission</strong>Les quatre nœuds virtuels génèrent les mesures et les envoient au serveur TCP.</div></div>
+        <div class="step"><div class="num">5</div><div><strong>Récupération météo</strong>Le service Java appelle Open-Meteo avec les coordonnées de la parcelle.</div></div>
+        <div class="step"><div class="num">6</div><div><strong>Persistance et événements</strong>Les mesures sont stockées via JDBC et les événements pertinents sont publiés via JMS.</div></div>
+        <div class="step"><div class="num">7</div><div><strong>Analyse et alertes</strong>Le moteur applique les règles, calcule l’état et déclenche une alerte si nécessaire.</div></div>
+        <div class="step"><div class="num">8</div><div><strong>Consultation</strong>Le tableau de bord affiche l’état courant, les dernières mesures, la météo, l’historique et les alertes.</div></div>
+        <h3>13.2 Diagnostic d’une feuille ou d’une branche d’olivier</h3>
+        <ol><li>L’utilisateur sélectionne une parcelle dont la culture est l’olivier.</li><li>Il choisit le diagnostic d’une feuille ou d’une branche et charge une image.</li><li>Java vérifie l’autorisation, la parcelle et le type d’analyse.</li><li>Java transmet l’image à l’endpoint FastAPI correspondant.</li><li>Python exécute le modèle approprié et retourne le résultat.</li><li>Java sauvegarde le résultat et l’associe à la parcelle et à l’image.</li><li>L’interface présente la classe prédite et, si disponible et correctement définie, le score de confiance.</li></ol>
+        <h3>13.3 Indisponibilité d’un service externe</h3>
+        <p>Si Open-Meteo ne répond pas, le Backend conserve les dernières données météo connues en les marquant comme anciennes et indique que la mise à jour a échoué. Si FastAPI est indisponible, l’analyse IA est signalée comme temporairement indisponible ; les fonctions ordinaires de gestion des parcelles et des capteurs continuent de fonctionner.</p>
+      </section>
+
+      <section id="s14">
+        <h2 class="section-title">14. Infrastructure et déploiement</h2>
+        <p>La première version peut être déployée sur un seul ordinateur de développement. Cela ne supprime pas la séparation logique des composants : les capteurs se connectent au Backend par TCP, les clients JMS se connectent au broker, et Java appelle le service Python par HTTP.</p>
+        <h3>14.1 Processus à démarrer</h3>
+        <table><thead><tr><th>Processus</th><th>Technologie</th><th>Rôle</th><th>Déploiement initial</th></tr></thead><tbody>
+          <tr><td>1. Application centrale</td><td>Java + Javalin</td><td>REST API, TCP Server, modules métier, accès SQLite.</td><td>Un processus Java.</td></tr>
+          <tr><td>2. Broker de messagerie</td><td>ActiveMQ Artemis</td><td>Transport JMS et Topics.</td><td>Un processus broker local.</td></tr>
+          <tr><td>3. Service IA</td><td>Python + FastAPI</td><td>Chargement et exécution des deux modèles.</td><td>Un processus Python indépendant.</td></tr>
+          <tr><td>4. Nœuds capteurs</td><td>Clients Java</td><td>Simulation et envoi TCP.</td><td>Clients séparés ou processus de simulation lancés localement.</td></tr>
+          <tr><td>5. Base de données</td><td>SQLite</td><td>Persistance.</td><td>Fichier <code>agripulse.db</code>, pas de serveur distinct.</td></tr>
+          <tr><td>6. Service météo</td><td>Open-Meteo</td><td>Données météo externes.</td><td>Service distant accessible via Internet.</td></tr>
+        </tbody></table>
+        <h3>14.2 Schéma de déploiement simplifié</h3>
+        <div class="diagram">
+          <svg viewBox="0 0 1050 570" role="img" aria-label="Schéma de déploiement initial local">
+            <defs><marker id="depArr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#658071"/></marker></defs>
+            <style>.host{fill:#f7faf7;stroke:#b9cfc0;stroke-width:2;rx:18}.dep{fill:#fff;stroke:#8fb59c;stroke-width:2;rx:12}.depblue{fill:#edf4fa;stroke:#a7c0d7;stroke-width:2;rx:12}.deptx{font:700 16px Arial;fill:#234a36}.depsub{font:13px Arial;fill:#596c60}.depline{fill:none;stroke:#658071;stroke-width:2.5;marker-end:url(#depArr)}
+            </style>
+            <rect class="host" x="25" y="25" width="1000" height="520"/><text class="deptx" x="50" y="58">Ordinateur / environnement de développement</text>
+            <rect class="depblue" x="75" y="95" width="390" height="95"/><text class="deptx" x="270" y="130" text-anchor="middle">Navigateur Web</text><text class="depsub" x="270" y="155" text-anchor="middle">HTML · CSS · JavaScript</text>
+            <rect class="dep" x="570" y="95" width="390" height="95"/><text class="deptx" x="765" y="130" text-anchor="middle">Application Java / Javalin</text><text class="depsub" x="765" y="155" text-anchor="middle">REST + TCP Gateway + Modules + JDBC</text>
+            <path class="depline" d="M465 142 H563"/><text class="depsub" x="515" y="129" text-anchor="middle">HTTP</text>
+            <rect class="dep" x="75" y="275" width="260" height="90"/><text class="deptx" x="205" y="310" text-anchor="middle">Virtual Sensor Nodes</text><text class="depsub" x="205" y="335" text-anchor="middle">4 clients logiques / parcelle</text>
+            <rect class="depblue" x="395" y="275" width="260" height="90"/><text class="deptx" x="525" y="310" text-anchor="middle">ActiveMQ Artemis</text><text class="depsub" x="525" y="335" text-anchor="middle">Broker JMS / Topics</text>
+            <rect class="dep" x="715" y="275" width="245" height="90"/><text class="deptx" x="837" y="310" text-anchor="middle">FastAPI</text><text class="depsub" x="837" y="335" text-anchor="middle">Modèles Python</text>
+            <path class="depline" d="M205 275 V225 H700 V196"/><text class="depsub" x="425" y="216">TCP Socket</text>
+            <path class="depline" d="M525 275 V225 H780 V196"/><text class="depsub" x="634" y="243">JMS / JNDI</text>
+            <path class="depline" d="M837 275 V205"/><text class="depsub" x="850" y="238">HTTP</text>
+            <rect class="dep" x="235" y="430" width="260" height="80"/><text class="deptx" x="365" y="464" text-anchor="middle">SQLite</text><text class="depsub" x="365" y="487" text-anchor="middle">data/agripulse.db</text>
+            <rect class="depblue" x="575" y="430" width="300" height="80"/><text class="deptx" x="725" y="464" text-anchor="middle">Open-Meteo</text><text class="depsub" x="725" y="487" text-anchor="middle">API externe via Internet</text>
+            <path class="depline" d="M765 190 V405 H365 V424"/><text class="depsub" x="548" y="397">JDBC</text>
+            <path class="depline" d="M765 190 V405 H725 V424"/><text class="depsub" x="750" y="397">HTTP</text>
+          </svg>
+        </div>
+        <h3>14.3 Ordre de démarrage recommandé</h3>
+        <ol><li>Démarrer ActiveMQ Artemis et vérifier qu’il accepte les connexions.</li><li>Démarrer FastAPI et vérifier <code>/health</code>.</li><li>Démarrer l’application Java/Javalin et initialiser SQLite.</li><li>Démarrer les nœuds virtuels de test afin qu’ils se connectent au serveur TCP.</li><li>Ouvrir le Frontend dans le navigateur.</li></ol>
+        <h3>14.4 Conteneurisation</h3>
+        <p>Docker Compose peut être ajouté plus tard pour automatiser le démarrage du Backend, du broker et du service IA. Il n’est pas une condition de fonctionnement de la première version et ne doit pas retarder les fonctionnalités demandées.</p>
+      </section>
+
+      <section id="s15">
+        <h2 class="section-title">15. Sécurité, validation et fiabilité</h2>
+        <table><thead><tr><th>Domaine</th><th>Mesure recommandée</th></tr></thead><tbody>
+          <tr><td>Authentification</td><td>Vérifier l’identité de l’utilisateur avant d’accéder aux données personnelles.</td></tr>
+          <tr><td>Mots de passe</td><td>Stocker uniquement un hash sécurisé (par exemple BCrypt), jamais le mot de passe en clair.</td></tr>
+          <tr><td>Autorisation</td><td>Vérifier que l’utilisateur connecté est propriétaire de la parcelle ciblée.</td></tr>
+          <tr><td>API REST</td><td>Valider les champs, limiter les tailles de requête et gérer les erreurs proprement.</td></tr>
+          <tr><td>TCP</td><td>Valider les messages, l’identifiant de capteur, la parcelle, les unités et les dates ; rejeter les données mal formées.</td></tr>
+          <tr><td>JMS</td><td>Gérer les erreurs de connexion, les accusés de réception et les messages non traités selon la configuration retenue.</td></tr>
+          <tr><td>Images</td><td>Contrôler le format réel, l’extension et la taille ; générer un nom de fichier côté serveur.</td></tr>
+          <tr><td>Service IA</td><td>Le rendre accessible au Backend, pas directement à tous les clients ; imposer des délais d’attente.</td></tr>
+          <tr><td>Base de données</td><td>Utiliser des requêtes préparées JDBC, des transactions et des sauvegardes du fichier.</td></tr>
+          <tr><td>Configuration</td><td>Externaliser mots de passe et paramètres d’accès dans des fichiers locaux non versionnés ou variables d’environnement.</td></tr>
+        </tbody></table>
+        <h3>15.1 Gestion des pannes</h3>
+        <ul><li>Si un capteur ne transmet plus de mesure dans l’intervalle prévu, créer une alerte de disponibilité.</li><li>Si le broker est momentanément inaccessible, journaliser l’erreur et appliquer une stratégie de reconnexion ; ne pas masquer la perte de messages.</li><li>Si Open-Meteo échoue, afficher la date de la dernière donnée connue et signaler l’échec de mise à jour.</li><li>Si FastAPI échoue, conserver les autres fonctions de l’application et afficher l’état d’indisponibilité de l’analyse IA.</li><li>Ne pas produire une nouvelle alerte identique à chaque mesure : prévoir une règle d’anti-duplication ou une fenêtre de regroupement.</li></ul>
+      </section>
+
+      <section id="s16">
+        <h2 class="section-title">16. Organisation du code proposée</h2>
+        <h3>16.1 Projet Java</h3>
+        <div class="code">AgriPulse/
+├── frontend/
+│   ├── index.html
+│   ├── css/
+│   ├── js/
+│   └── assets/
+├── java-backend/
+│   ├── src/main/java/com/agripulse/
+│   │   ├── App.java
+│   │   ├── config/
+│   │   ├── api/
+│   │   ├── auth/
+│   │   ├── plot/
+│   │   ├── sensor/
+│   │   ├── analysis/
+│   │   ├── alert/
+│   │   ├── recommendation/
+│   │   ├── weather/
+│   │   ├── messaging/
+│   │   ├── ai/
+│   │   └── persistence/
+│   └── src/main/resources/
+│       └── jndi.properties
+├── sensor-nodes/
+│   └── src/main/java/...
+├── python-ai/
+│   ├── app.py
+│   ├── models/
+│   ├── preprocessing/
+│   └── requirements.txt
+├── database/
+│   └── schema.sql
+├── data/
+│   └── agripulse.db
+├── uploads/
+├── docs/
+└── README.md</div>
+        <h3>16.2 Règles d’organisation</h3>
+        <ul><li>Les routes Javalin délèguent le travail aux services métier au lieu de contenir toute la logique.</li><li>Les opérations JDBC sont centralisées dans la couche <code>persistence</code>.</li><li>La logique de simulation et le serveur TCP sont isolés du code des routes REST.</li><li>Les producteurs et abonnés JMS sont regroupés dans <code>messaging</code>.</li><li>Les appels FastAPI et Open-Meteo sont encapsulés dans leurs clients respectifs.</li><li>Les modèles Python et leur prétraitement restent dans le dossier <code>python-ai</code>.</li></ul>
+      </section>
+
+      <section id="s17">
+        <h2 class="section-title">17. Plan de tests et critères de validation</h2>
+        <table><thead><tr><th>Bloc à tester</th><th>Test attendu</th><th>Résultat à vérifier</th></tr></thead><tbody>
+          <tr><td>Authentification</td><td>Inscription, connexion, mauvais mot de passe.</td><td>Accès autorisé/refusé et stockage sécurisé.</td></tr>
+          <tr><td>Parcelles</td><td>Créer deux parcelles pour le même compte.</td><td>Chaque parcelle est indépendante et rattachée au bon utilisateur.</td></tr>
+          <tr><td>Capteurs</td><td>Créer une parcelle et inspecter ses capteurs.</td><td>Exactement les quatre types définis sont créés automatiquement.</td></tr>
+          <tr><td>TCP</td><td>Connecter plusieurs clients capteurs et envoyer des mesures.</td><td>Les messages sont décodés et associés à la bonne parcelle/capteur.</td></tr>
+          <tr><td>JMS / Artemis</td><td>Publier un événement sur le Topic.</td><td>Chaque Subscriber actif reçoit le message attendu.</td></tr>
+          <tr><td>JNDI</td><td>Rechercher ConnectionFactory et Topic par leur nom configuré.</td><td>Les ressources correctes sont obtenues et la connexion JMS fonctionne.</td></tr>
+          <tr><td>SQLite / JDBC</td><td>Insérer puis relire parcelle, mesures et alertes.</td><td>Les données et relations persistent après redémarrage.</td></tr>
+          <tr><td>Open-Meteo</td><td>Interroger l’API pour des coordonnées valides.</td><td>Réponse JSON normalisée et gestion de l’indisponibilité.</td></tr>
+          <tr><td>Analyse agricole</td><td>Injecter valeurs normales, d’avertissement et critiques.</td><td>Le statut et les règles attendus sont appliqués.</td></tr>
+          <tr><td>FastAPI</td><td>Soumettre une image feuille puis une image branche.</td><td>Le modèle correspondant est appelé et le résultat est persisté.</td></tr>
+          <tr><td>Restriction IA</td><td>Essayer de lancer un diagnostic sur une parcelle non-olivier.</td><td>La demande est refusée avec un message explicatif.</td></tr>
+          <tr><td>Intégration</td><td>Effectuer le scénario complet depuis l’interface.</td><td>Les composants échangent les données et l’utilisateur voit le résultat final.</td></tr>
+        </tbody></table>
+      </section>
+
+      <section id="s18">
+        <h2 class="section-title">18. Plan de réalisation recommandé</h2>
+        <p>La progression doit sécuriser d’abord le cœur du système, puis intégrer les composants distribués et enfin la fonctionnalité IA. L’ordre exact peut être adapté aux exigences de l’enseignant.</p>
+        <div class="step"><div class="num">1</div><div><strong>Socle Java et persistance</strong>Créer le projet Javalin, les routes de base, le schéma SQLite et les DAO JDBC.</div></div>
+        <div class="step"><div class="num">2</div><div><strong>Comptes et parcelles</strong>Implémenter l’authentification, la gestion des parcelles et la création automatique des quatre capteurs.</div></div>
+        <div class="step"><div class="num">3</div><div><strong>Capteurs virtuels et TCP</strong>Développer les nœuds de simulation, le serveur TCP et les tests d’envoi/réception.</div></div>
+        <div class="step"><div class="num">4</div><div><strong>JMS, Artemis et JNDI</strong>Configurer le broker, les Topics, les producteurs/abonnés et le lookup JNDI.</div></div>
+        <div class="step"><div class="num">5</div><div><strong>Météo et analyse</strong>Intégrer Open-Meteo, normaliser les données et écrire les règles d’état, alertes et recommandations.</div></div>
+        <div class="step"><div class="num">6</div><div><strong>Frontend</strong>Construire le Dashboard, les pages de parcelle, les graphiques et les vues d’alertes.</div></div>
+        <div class="step"><div class="num">7</div><div><strong>Service IA</strong>Exposer séparément les deux modèles Python via FastAPI et relier le service au module Java.</div></div>
+        <div class="step"><div class="num">8</div><div><strong>Tests d’intégration et documentation</strong>Valider les scénarios complets, documenter les protocoles, l’installation et les limites.</div></div>
+        <div class="note"><strong>Conseil de gestion du temps :</strong> terminer une tranche fonctionnelle et la tester avant de passer à la suivante. Garder la conteneurisation, l’observabilité avancée et les optimisations pour une étape ultérieure si le temps le permet.</div>
+      </section>
+
+      <section id="s19">
+        <h2 class="section-title">19. Limites actuelles et évolutions possibles</h2>
+        <h3>19.1 Limites du périmètre proposé</h3>
+        <ul><li>Les capteurs sont virtuels : aucun appareil IoT physique n’est requis dans cette version.</li><li>Les mesures sont simulées et ne doivent pas être présentées comme des relevés réels du terrain.</li><li>Les données météo sont réelles au sens où elles proviennent d’un service météo externe, mais restent des données de modèle/prévision et peuvent différer des conditions locales exactes.</li><li>L’analyse agricole repose sur des règles prédéfinies, pas sur un modèle prédictif entraîné sur les historiques.</li><li>Les deux modèles IA sont limités aux types d’images et classes qu’ils ont appris : feuille d’olivier et branche d’olivier.</li><li>Le système ne commande pas de matériel d’irrigation ni de machines agricoles.</li><li>SQLite convient à la première version ; une architecture multi-instance avec écritures concurrentes importantes pourrait nécessiter une base serveur.</li></ul>
+        <h3>19.2 Évolutions envisageables</h3>
+        <ul><li>Remplacer les capteurs simulés par de vrais capteurs IoT.</li><li>Étendre progressivement les modèles de vision à d’autres cultures, après collecte de données et entraînement adaptés.</li><li>Ajouter la détection d’autres maladies ou ravageurs.</li><li>Étudier la prédiction des besoins d’irrigation et l’analyse des historiques par Machine Learning.</li><li>Ajouter une application mobile.</li><li>Intégrer des dispositifs de pilotage d’irrigation après validation de sécurité.</li><li>Migrer vers PostgreSQL si les besoins de déploiement et de concurrence le justifient.</li><li>Conteneuriser l’environnement avec Docker Compose et le déployer sur un serveur distant.</li></ul>
+      </section>
+
+      <section id="s20">
+        <h2 class="section-title">20. Conclusion</h2>
+        <p>AgriPulse propose une plateforme de surveillance et de gestion agricole organisée autour d’un Backend Java central et de composants spécialisés qui communiquent par des mécanismes adaptés à leurs rôles. Les capteurs virtuels transmettent leurs mesures par TCP Socket ; les événements sont diffusés par JMS à travers ActiveMQ Artemis ; JNDI permet de retrouver les ressources JMS nommées ; JDBC assure la persistance dans SQLite ; les données météo proviennent d’Open-Meteo ; et le service FastAPI expose les deux modèles Python dédiés à l’olivier.</p>
+        <p>Le choix de Java + Javalin et SQLite + JDBC permet de conserver une architecture claire sans imposer une infrastructure serveur trop lourde. Le système reste modulaire, explicable et évolutif. La priorité de réalisation est de fournir un parcours fonctionnel complet, testé et documenté, plutôt que d’accumuler des technologies non nécessaires.</p>
+        <div class="grid three">
+          <div class="card green"><h3>Un système cohérent</h3><p>Chaque technologie possède une responsabilité définie.</p></div>
+          <div class="card blue"><h3>Une architecture distribuée</h3><p>Les échanges réseau et la messagerie sont explicites et testables.</p></div>
+          <div class="card violet"><h3>Une extension IA ciblée</h3><p>Les analyses d’images sont limitées au domaine des modèles disponibles.</p></div>
+        </div>
+      </section>
+
+      <section id="refs">
+        <h2 class="section-title">Références techniques officielles</h2>
+        <p class="small">Ces références servent à vérifier les capacités et contraintes techniques des outils retenus. Les versions exactes des bibliothèques doivent être figées dans le projet au moment de l’implémentation.</p>
+        <ul>
+          <li><strong>Javalin — Documentation :</strong> <a href="https://javalin.io/documentation" target="_blank" rel="noopener">javalin.io/documentation</a> — routes HTTP, réponses JSON, serveur intégré et ressources statiques.</li>
+          <li><strong>Javalin — Téléchargement :</strong> <a href="https://javalin.io/download" target="_blank" rel="noopener">javalin.io/download</a> — dépendances et versions.</li>
+          <li><strong>Apache ActiveMQ Artemis — JMS et JNDI :</strong> <a href="https://artemis.apache.org/components/artemis/documentation/latest/using-jms.html" target="_blank" rel="noopener">Documentation JMS / JNDI</a> — ConnectionFactory, destinations et configuration JNDI côté client.</li>
+          <li><strong>SQLite — Présentation :</strong> <a href="https://www.sqlite.org/about.html" target="_blank" rel="noopener">sqlite.org/about.html</a> — moteur SQL embarqué, fichier unique et absence de serveur dédié.</li>
+          <li><strong>Open-Meteo — Documentation API :</strong> <a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">open-meteo.com/en/docs</a> — paramètres latitude/longitude et variables météorologiques.</li>
+          <li><strong>FastAPI — Documentation :</strong> <a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener">fastapi.tiangolo.com</a> — création de services HTTP Python.</li>
+        </ul>
+        <div class="note blue"><strong>Statut du document :</strong> ce rapport décrit l’architecture cible et les choix proposés pour la réalisation. Il ne signifie pas que tous les composants ont déjà été codés, intégrés ou testés. Les seuils agronomiques, classes des modèles IA, paramètres réseau, règles de sécurité et versions de dépendances devront être fixés et validés pendant le développement.</div>
+      </section>
+      <div class="footer">AgriPulse · Rapport technique complet · Version française · Architecture cible du projet</div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

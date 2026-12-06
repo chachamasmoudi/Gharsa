@@ -16,17 +16,17 @@ public class SensorEventPublisher {
     private long retryAfter = 0;
 
     // Synchronisé : plusieurs threads TCP peuvent publier en même temps
-    public synchronized void publish(ReadingEvent event) {
+    public synchronized boolean publish(ReadingEvent event) {
         String password = JmsResources.password();
         if (password == null) {
             if (!warnedNoPassword) {
                 System.err.println("JMS désactivé : variable GHARSA_BROKER_PASSWORD non définie");
                 warnedNoPassword = true;
             }
-            return;
+            return false;
         }
         if (System.currentTimeMillis() < retryAfter) {
-            return;
+            return false;
         }
         try {
             if (context == null) {
@@ -37,12 +37,15 @@ public class SensorEventPublisher {
                 System.out.println("Producteur JMS connecté (" + JmsResources.SENSOR_EVENTS + ")");
             }
             producer.send(topic, mapper.writeValueAsString(event));
+            return true;
         } catch (JsonProcessingException e) {
             System.err.println("JMS : événement non sérialisable : " + e.getMessage());
+            return false;
         } catch (JMSRuntimeException | NamingException e) {
             System.err.println("JMS : publication impossible (" + e.getMessage() + "), nouvelle tentative dans 10 s");
             retryAfter = System.currentTimeMillis() + 10_000;
             closeQuietly();
+            return false;
         }
     }
 

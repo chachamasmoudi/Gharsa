@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnostic IA | Gharsa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/dashboard.css?v=20261206_hdr">
+    <link rel="stylesheet" href="css/module-pages.css">
+    <link rel="stylesheet" href="css/ai-diagnosis.css?v=20261205">
+    <script>if (localStorage.getItem("gharsa_sidebar_collapsed") === "true") document.documentElement.classList.add("sidebar-collapsed");</script>
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <a href="dashboard.html" class="brand" title="Gharsa">
+                    <span class="brand-logo-wrap">
+                        <img src="assets/gharsa-logo.png" alt="Gharsa" class="brand-logo-img">
+                    </span>
+                </a>
+                <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Réduire la barre latérale" aria-expanded="true" title="Réduire le menu">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+            <div class="sidebar-label">MENU PRINCIPAL</div>
+            <nav class="navigation" aria-label="Navigation principale">
+                <a href="dashboard.html" class="nav-link"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+                <a href="parcels.html" class="nav-link"><span class="nav-icon">▦</span><span>Mes parcelles</span></a>
+                <a href="sensors.html" class="nav-link"><span class="nav-icon">⌁</span><span>Capteurs</span></a>
+                <a href="weather.html" class="nav-link"><span class="nav-icon">☼</span><span>Météo</span></a>
+                <a href="alerts.html" class="nav-link"><span class="nav-icon">♧</span><span>Alertes</span></a>
+                <a href="ai-diagnosis.html" class="nav-link active" aria-current="page"><span class="nav-icon">✧</span><span>Diagnostic IA</span></a>
+            </nav>
+            <div class="sidebar-bottom">
+                <a href="profile.html" class="nav-link"><span class="nav-icon">◉</span><span>Mon profil</span></a>
+                <button class="nav-link logout-button" id="logoutButton"><span class="nav-icon">↪</span><span>Déconnexion</span></button>
+                <div class="sidebar-footer"><span class="footer-dot"></span><span>Plateforme agricole Gharsa</span></div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Ouvrir la navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+
+                <div class="breadcrumb">
+                    <span>Intelligence artificielle</span>
+                    <span class="breadcrumb-separator">/</span>
+                    <strong>Diagnostic IA</strong>
+                </div>
+
+                <div class="topbar-actions">
+                    <span class="today-date" id="currentDate">Aujourd'hui</span>
+
+                    <div class="user-profile">
+                        <div class="avatar" id="userAvatar">G</div>
+                        <div class="user-details">
+                            <strong id="userName">Agriculteur</strong>
+                            <span id="userRole">Agriculteur</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="module-main diag-main">
+            <div class="diag-container">
+                <header class="module-header diag-header">
+                    <div>
+                        <h1>Diagnostic intelligent</h1>
+                        <p>Analyse réelle des images de feuilles et de branches d'olivier.</p>
+                    </div>
+                    <span class="status-pill status-active" id="serviceStatusPill">Service actif</span>
+                </header>
+
+                <form id="diagnosisForm" class="diag-workflow" novalidate>
+                    <!-- STEP 01: Specialist Radio Cards + Separate Plot Field -->
+                    <section class="diag-section" aria-labelledby="step1Title">
+                        <div class="diag-section-head">
+                            <div>
+                                <span class="diag-eyebrow">ÉTAPE 01 · CHOIX DU SPÉCIALISTE</span>
+                                <h2 id="step1Title">Sélectionnez le spécialiste IA</h2>
+                                <p>Choisissez le modèle correspondant à la partie de l'olivier photographiée.</p>
+                            </div>
+                            <div class="diag-plot-field">
+                                <label for="plotSelect">Parcelle d'oliviers</label>
+                                <select id="plotSelect" class="module-select diag-plot-select" required>
+                                    <option value="">Chargement...</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="specialist-radio-grid" role="radiogroup" aria-labelledby="step1Title">
+                            <label class="specialist-card is-selected" data-specialist="leaf">
+                                <input
+                                    class="specialist-radio-input"
+                                    type="radio"
+                                    name="specialist"
+                                    value="leaf"
+                                    checked
+                                >
+                                <span class="specialist-card-surface">
+                                    <span class="specialist-card-top">
+                                        <span class="specialist-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                                                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                                            </svg>
+                                        </span>
+                                        <span class="specialist-check" aria-hidden="true">
+                                            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M4.5 10.5l3.5 3.5 7.5-7.5"/>
+                                            </svg>
+                                        </span>
+                                    </span>
+
+                                    <span class="specialist-card-body">
+                                        <span class="specialist-kicker">SPÉCIALISTE DES FEUILLES</span>
+                                        <strong class="specialist-title">Leaf Specialist</strong>
+                                        <span class="specialist-desc">Détecte les pathologies foliaires : œil de paon, fumagine, virose, acariens, carences ou feuille saine.</span>
+                                    </span>
+
+                                    <span class="specialist-card-footer">
+                                        <span class="specialist-availability">
+                                            <span class="availability-dot" aria-hidden="true"></span>
+                                            Disponible
+                                        </span>
+                                        <span class="specialist-classes-badge">6 CLASSES</span>
+                                    </span>
+                                </span>
+                            </label>
+
+                            <label class="specialist-card" data-specialist="branch">
+                                <input
+                                    class="specialist-radio-input"
+                                    type="radio"
+                                    name="specialist"
+                                    value="branch"
+                                >
+                                <span class="specialist-card-surface">
+                                    <span class="specialist-card-top">
+                                        <span class="specialist-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M4 20c4-4 7-7 16-14"/>
+                                                <path d="M9 15c0-3.5 2-6 5.5-6"/>
+                                                <path d="M13 11c2.5 0 4.5 1.2 5.5 3.5"/>
+                                                <path d="M7 17c-2-1-3-2.5-3-4.5"/>
+                                            </svg>
+                                        </span>
+                                        <span class="specialist-check" aria-hidden="true">
+                                            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M4.5 10.5l3.5 3.5 7.5-7.5"/>
+                                            </svg>
+                                        </span>
+                                    </span>
+
+                                    <span class="specialist-card-body">
+                                        <span class="specialist-kicker">SPÉCIALISTE DES BRANCHES</span>
+                                        <strong class="specialist-title">Branch Specialist</strong>
+                                        <span class="specialist-desc">Analyse les rameaux et l'écorce : tuberculose, cochenille noire, fumagine ou rameau sain.</span>
+                                    </span>
+
+                                    <span class="specialist-card-footer">
+                                        <span class="specialist-availability">
+                                            <span class="availability-dot" aria-hidden="true"></span>
+                                            Disponible
+                                        </span>
+                                        <span class="specialist-classes-badge">4 CLASSES</span>
+                                    </span>
+                                </span>
+                            </label>
+                        </div>
+                    </section>
+
+                    <!-- STEP 02: Large Full-Width Horizontal Drop Zone -->
+                    <section class="diag-section" aria-labelledby="step2Title">
+                        <div class="diag-section-head">
+                            <div>
+                                <span class="diag-eyebrow">ÉTAPE 02 · IMAGE DE RÉFÉRENCE</span>
+                                <h2 id="step2Title" class="diag-upload-heading">Déposez votre image ici.</h2>
+                            </div>
+                        </div>
+
+                        <div class="upload-stage">
+                            <input id="image" class="upload-input-hidden" type="file" accept="image/jpeg,image/png,image/webp" required>
+
+                            <label class="upload-dropzone" id="dropZone" for="image" tabindex="0">
+                                <span class="upload-icon-wrap" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 16V4"/>
+                                        <path d="m7 9 5-5 5 5"/>
+                                        <path d="M20 16.5a3.5 3.5 0 0 1-3.5 3.5h-9A3.5 3.5 0 0 1 4 16.5"/>
+                                    </svg>
+                                </span>
+                                <strong class="upload-title">Glissez-déposez votre image</strong>
+                                <span class="upload-browse-line">
+                                    <span class="upload-browse-link">ou parcourez vos fichiers</span>
+                                </span>
+                                <span class="upload-note">Une image à la fois · traitement local</span>
+                                <span class="upload-meta">
+                                    <span class="upload-meta-pill">JPEG, PNG ou WebP</span>
+                                    <span class="upload-meta-pill">10 Mo maximum</span>
+                                </span>
+                            </label>
+
+                            <div id="previewWrap" class="upload-preview-stage" hidden>
+                                <div class="upload-preview-media">
+                                    <img id="preview" alt="Aperçu de l'image sélectionnée">
+                                </div>
+                                <div class="upload-preview-info">
+                                    <span class="diag-eyebrow">IMAGE SÉLECTIONNÉE</span>
+                                    <strong id="previewFileName" class="preview-file-name">image.png</strong>
+                                    <div class="preview-file-meta">
+                                        <span id="previewFileType" class="preview-meta-chip">—</span>
+                                        <span id="previewFileSize" class="preview-meta-chip">—</span>
+                                    </div>
+                                    <p class="preview-note">Vérifiez la netteté de la feuille ou de la branche avant de lancer l'analyse.</p>
+                                    <div class="upload-preview-actions">
+                                        <label for="image" class="module-button secondary preview-action-btn">Remplacer l'image</label>
+                                        <button type="button" id="removeImageButton" class="module-button preview-remove-btn">Supprimer</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="diagnosisMessage" class="module-message" role="status" hidden></div>
+
+                        <div class="diag-action-bar">
+                            <span class="diag-action-note">Les modèles fournis sont spécialisés dans l'olivier et ne remplacent pas un avis agronomique.</span>
+                            <button id="diagnoseButton" class="module-button diag-submit-button" type="submit" disabled>
+                                <span class="btn-spinner" aria-hidden="true"></span>
+                                <span class="btn-label">Lancer le diagnostic</span>
+                            </button>
+                        </div>
+                    </section>
+                </form>
+
+                <!-- STEP 03: Diagnostic Results -->
+                <section class="diag-section diag-results-section" id="resultPanel" aria-labelledby="step3Title" hidden>
+                    <div class="diag-section-head">
+                        <div>
+                            <span class="diag-eyebrow">ÉTAPE 03 · RÉSULTATS DU DIAGNOSTIC</span>
+                            <h2 id="step3Title">Résultat du modèle</h2>
+                            <p>La classe et le score ci-dessous proviennent directement de l'inférence du spécialiste sélectionné.</p>
+                        </div>
+                    </div>
+
+                    <div class="results-grid">
+                        <article class="prediction-card">
+                            <div class="prediction-card-top">
+                                <span id="resultSpecialist" class="status-pill status-active">Spécialiste feuille</span>
+                                <span id="resultModelStatus" class="model-status-badge">
+                                    <span class="availability-dot" aria-hidden="true"></span>
+                                    <span id="resultModelName">Inférence complétée</span>
+                                </span>
+                            </div>
+
+                            <div class="prediction-main">
+                                <span class="prediction-kicker">CLASSE LA PLUS PROBABLE</span>
+                                <strong id="resultClass" class="prediction-class-name">—</strong>
+                            </div>
+
+                            <div class="prediction-confidence-block">
+                                <div class="prediction-confidence-row">
+                                    <span>Confiance du modèle</span>
+                                    <b id="resultConfidence" class="prediction-confidence-value">—</b>
+                                </div>
+                                <div class="confidence-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="confidenceTrack">
+                                    <span id="confidenceBar"></span>
+                                </div>
+                            </div>
+
+                            <div class="prediction-reference" id="resultImageRef" hidden>
+                                <img id="resultThumb" alt="Image analysée">
+                                <div class="prediction-reference-meta">
+                                    <span>Image analysée</span>
+                                    <strong id="resultImageName">—</strong>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="probabilities-card">
+                            <div class="probabilities-card-header">
+                                <h3>Probabilités par classe</h3>
+                                <span id="probabilitiesCountBadge" class="specialist-classes-badge">—</span>
+                            </div>
+                            <p class="probabilities-subtitle">Classes retournées par le spécialiste. Seule la confiance de la classe prédite est fournie par l'API.</p>
+                            <ul id="classProbabilitiesList" class="probabilities-list"></ul>
+                        </article>
+                    </div>
+                </section>
+            </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/shell.js?v=20261206_hdr"></script>
+    <script src="js/api.js"></script>
+    <script src="js/ai-diagnosis.js?v=20261205"></script>
+</body>
+</html>

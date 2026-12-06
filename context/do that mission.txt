@@ -1,0 +1,908 @@
+# COMPLETE SOFTWARE PROJECT ANALYSIS, DEVELOPMENT, INTEGRATION, DEBUGGING, TESTING & DELIVERY
+
+## 1. ROLE AND MAIN OBJECTIVE
+
+You are assigned the role of a **Senior Full-Stack Software Engineer, Software Architect, AI/ML Integration Engineer, Database Engineer, UI/UX Specialist, and QA Engineer**.
+
+I will provide you with a ZIP archive containing an existing software project developed collaboratively by two developers.
+
+The project has been divided into multiple Sprints, with tasks distributed between the two developers. However, we have not managed to complete all the planned work.
+
+Your responsibility is to take ownership of the existing project, understand it completely, finish its development, integrate its components, fix its technical and design problems, and deliver a fully functional and professionally structured application.
+
+**Your mission is not limited to UI/UX improvements. You are responsible for the actual software development and technical completion of the entire application.**
+
+This includes, whenever required:
+
+- Frontend development.
+- Backend development.
+- API implementation and integration.
+- Database configuration and management.
+- AI/ML model integration.
+- Sensor simulation and data communication.
+- Messaging and service integration.
+- Application configuration and local deployment.
+- Bug fixing and debugging.
+- Functional and technical testing.
+- UI/UX corrections.
+- Documentation and final delivery.
+
+The final application must be genuinely functional, not simply visually complete.
+
+This is an existing project. You must continue and complete it rather than replacing it with an unrelated implementation.
+
+---
+
+# 2. PROJECT ARCHIVE AND DOCUMENTATION
+
+The ZIP archive will contain the project source code and a folder named:
+
+`context/`
+
+This folder contains the documentation needed to understand the project, including potentially:
+
+- Project objectives and general description.
+- Functional requirements.
+- Technical specifications.
+- System architecture.
+- Application architecture.
+- Expected workflows.
+- Sprint planning.
+- Distribution of tasks between the two developers.
+- Reports describing completed work.
+- API documentation.
+- Database documentation.
+- AI/ML documentation.
+- Other relevant technical and functional information.
+
+I will also provide the necessary model files and other resources required to complete the project.
+
+## Mandatory preliminary analysis
+
+Before implementing anything, you MUST perform a complete analysis.
+
+### Step 1 — Analyze the documentation
+
+Read all relevant documents inside the `context/` folder.
+
+Understand:
+
+- What the application is supposed to do.
+- Its main objectives.
+- Its expected users.
+- Its functional modules.
+- Its architecture.
+- Its technologies.
+- Its internal workflows.
+- The original Sprint organization.
+- What each developer was responsible for.
+- What has already been completed.
+- What remains unfinished.
+
+Do not skip documents simply because they appear secondary.
+
+### Step 2 — Analyze the entire source code
+
+Inspect the complete project structure and all relevant files.
+
+Understand the relationships between:
+
+- Frontend.
+- Backend.
+- Database.
+- APIs.
+- Authentication.
+- AI/ML services.
+- Machine learning models.
+- Sensor simulation.
+- Messaging systems.
+- Background services.
+- Configuration files.
+- External dependencies.
+
+Identify how data moves through the application, from its source to its final display.
+
+### Step 3 — Compare documentation with implementation
+
+Do not rely exclusively on the reports.
+
+A report may describe a feature as completed even though its implementation is incomplete or broken.
+
+For every documented feature, verify its actual implementation in the source code.
+
+Create an internal assessment distinguishing:
+
+1. Implemented and functional.
+2. Implemented but not fully functional.
+3. Partially implemented.
+4. Missing.
+5. Present but incorrectly integrated.
+6. Working but requiring configuration or deployment corrections.
+
+**Do not start major development before completing this analysis.**
+
+---
+
+# 3. PRESERVE THE PROJECT IDENTITY AND ORIGINAL SCOPE
+
+You must respect the existing project and its documentation.
+
+This is not an invitation to create a new application or introduce your own interpretation of the project.
+
+## 3.1 Design and visual identity
+
+The application already has an established design direction, branding, and color palette.
+
+You MUST preserve:
+
+- The existing color palette.
+- The logo and branding.
+- The visual identity.
+- The general design direction.
+- The existing navigation structure.
+- The established user experience.
+
+You may correct genuine design problems, including:
+
+- Inconsistent layouts.
+- Poor spacing and alignment.
+- Typography and readability issues.
+- Inconsistent components.
+- Poor visual hierarchy.
+- Incorrect button sizes.
+- Broken forms and modals.
+- Responsive design problems.
+- Accessibility problems.
+- Contrast issues.
+- Inconsistent navigation between pages.
+
+However:
+
+**Do not change the existing color palette. Do not introduce a new visual identity. Do not redesign the application according to your personal preferences.**
+
+The objective is to improve the existing design while preserving its identity.
+
+## 3.2 Existing code and architecture
+
+Respect the existing architecture and technology choices.
+
+- Preserve working implementations.
+- Reuse existing components and services.
+- Avoid unnecessary rewrites.
+- Avoid duplicating functionality.
+- Avoid introducing unnecessary dependencies.
+- Maintain compatibility between existing modules.
+- Do not migrate to a different framework or architecture without a strong technical reason.
+
+You are allowed to modify, restructure, or replace code when necessary to complete the application or correct a genuine technical problem.
+
+However, every significant change must be justified and documented.
+
+---
+
+# 4. COMPLETE ALL PROJECT FUNCTIONALITIES
+
+This is one of the most important parts of the assignment.
+
+**Every functionality already present in the project, whether implemented, partially implemented, or planned in the documentation, must be checked and completed according to its intended purpose.**
+
+Do not focus only on the main pages.
+
+Do not leave secondary modules unfinished.
+
+Do not consider a feature completed simply because its interface exists.
+
+For every feature, verify the complete workflow:
+
+1. The user can access it.
+2. The interface accepts the expected input.
+3. The frontend processes the interaction correctly.
+4. The backend receives and processes the request when required.
+5. The database or appropriate service handles the data correctly.
+6. The result is returned and displayed correctly.
+7. Errors and exceptional situations are handled properly.
+
+A button must perform its intended action.
+
+A form must validate and submit data.
+
+A dashboard must display real application data where required.
+
+A service must actually execute its intended operation.
+
+A model must actually run.
+
+A simulator must actually generate and transmit data.
+
+**No essential functionality should remain as a visual placeholder, mockup, or inactive component.**
+
+Use the documentation as the source of truth for expected behavior.
+
+Do not invent unrelated features or expand the project scope.
+
+---
+
+# 5. AI/ML MODELS — MANDATORY INTEGRATION
+
+The project contains two trained machine learning models in:
+
+`Gharsa/ai-service/models/`
+
+The files are:
+
+- `branch_specialist_best.pth`
+- `leaf_specialist_best.pth`
+
+Both models must be properly integrated into the existing AI service and connected to the application's diagnostic page.
+
+**Their integration is mandatory. Do not ignore them, replace them with mock predictions, or implement a demonstration that does not actually use the provided models.**
+
+## 5.1 Understand the models first
+
+Before integrating them:
+
+1. Inspect the AI service structure.
+2. Inspect the available model files.
+3. Examine the existing loading and inference code.
+4. Identify the model architectures.
+5. Identify the expected input image format.
+6. Identify the required preprocessing.
+7. Identify the output classes and their mapping.
+8. Identify the frameworks and dependencies.
+9. Determine the appropriate way to load both `.pth` files.
+10. Verify that the models can actually perform inference.
+
+Do not assume that both models have identical architectures or preprocessing requirements.
+
+Use the correct architecture, transformations, class mapping, and inference procedure for each model, based on the available source code and model resources.
+
+Do not invent class labels or prediction categories.
+
+If the class mapping or architecture information is missing, investigate the available training code, configuration files, checkpoints, and documentation before deciding how to proceed.
+
+## 5.2 Required diagnostic workflow
+
+The intended diagnostic workflow is simple:
+
+**The user accesses the diagnostic interface, selects the specialist corresponding to the organ to analyze, and then imports an image. The application launches the diagnosis and displays the predicted class with its confidence score.**
+
+This behavior must be implemented specifically on the AI diagnostic page.
+
+The expected workflow is:
+
+1. The user opens the diagnostic page.
+2. The user selects the appropriate specialist:
+   - Branch specialist.
+   - Leaf specialist.
+3. The user imports an image corresponding to the selected organ.
+4. The application validates the image.
+5. The frontend sends the image and selected specialist to the AI service.
+6. The AI service loads and executes the corresponding trained model.
+7. The model performs inference.
+8. The service returns the prediction and confidence score.
+9. The frontend displays the result clearly.
+
+### Expected model mapping
+
+| Selected specialist | Model to execute |
+|---|---|
+| Branch specialist | `branch_specialist_best.pth` |
+| Leaf specialist | `leaf_specialist_best.pth` |
+
+The selected specialist must determine which model is used.
+
+Do not execute the wrong model.
+
+Do not run both models unnecessarily when the user has selected only one specialist.
+
+### Diagnostic result
+
+Display at least:
+
+- Selected specialist.
+- Uploaded image.
+- Predicted class.
+- Confidence score.
+
+The confidence score must correspond to the actual model output and must be correctly formatted.
+
+Do not generate artificial confidence scores.
+
+### Error handling
+
+Handle:
+
+- Missing image.
+- Invalid image format.
+- Unsupported image dimensions, if applicable.
+- Missing model files.
+- Model loading errors.
+- Invalid specialist selection.
+- Inference failures.
+- AI service unavailability.
+- Invalid or incomplete responses.
+
+Display understandable messages to the user instead of technical errors.
+
+### Important scope restriction
+
+The two models are intended for the diagnostic page.
+
+Do not connect their predictions to unrelated modules or modify other application workflows to use them unless the project documentation explicitly requires it.
+
+The objective is to make the existing diagnostic page genuinely functional using the two provided models.
+
+---
+
+# 6. SENSOR SIMULATION — MANDATORY FUNCTIONALITY
+
+The sensor simulation must also be fully operational.
+
+Do not leave the sensor simulator as a script that only generates sample values without integrating them into the application workflow.
+
+Inspect the existing sensor simulator, sensor communication code, backend services, messaging components, and database implementation.
+
+Understand the intended architecture before modifying anything.
+
+## Required behavior
+
+The sensor simulation must:
+
+1. Generate realistic sensor measurements according to the documented sensor types.
+2. Associate measurements with the correct plot and sensor.
+3. Respect the existing data format and communication protocol.
+4. Transmit measurements through the intended communication mechanism.
+5. Ensure that the backend receives and processes the measurements.
+6. Validate incoming measurements.
+7. Store the measurements correctly when required.
+8. Publish events through the existing messaging architecture when required.
+9. Allow the analysis engine to process incoming measurements.
+10. Allow the frontend to retrieve and display the resulting information.
+
+The simulator must not operate independently from the rest of the application.
+
+It must participate in the complete sensor-to-application workflow.
+
+### End-to-end sensor workflow
+
+Verify the entire chain:
+
+`Sensor Simulator → Communication Layer → Backend Receiver → Validation and Processing → Database / Messaging → Analysis Engine → Alerts (if required) → Frontend`
+
+The exact implementation must follow the existing architecture and project documentation.
+
+If the project includes several sensor types, verify each one.
+
+If the project defines different measurement ranges or analysis thresholds, respect them.
+
+Do not use arbitrary or identical values for every crop or soil type when the documentation defines different behavior.
+
+### Testing
+
+Verify that:
+
+- The simulator starts correctly.
+- It generates measurements.
+- Measurements are transmitted.
+- The backend receives them.
+- The data is stored correctly.
+- The frontend can retrieve and display the readings.
+- The analysis engine reacts to measurements when required.
+- Alerts are generated and updated according to the documented rules.
+
+If the simulator is intended to run continuously, verify its lifecycle and provide a clear way to start and stop it.
+
+**A simulator that only prints values in a terminal is not sufficient if the application is expected to receive and process those values.**
+
+---
+
+# 7. FRONTEND, BACKEND, DATABASE AND SERVICE INTEGRATION
+
+You are responsible for making all application components communicate correctly.
+
+## Frontend
+
+Verify:
+
+- Every page.
+- Navigation between modules.
+- Forms and validation.
+- Buttons and actions.
+- Data loading.
+- API requests.
+- Authentication.
+- Session handling.
+- Error and empty states.
+- Loading indicators.
+- Data presentation.
+- Responsive layouts.
+
+## Backend
+
+Verify:
+
+- API endpoints.
+- Request and response formats.
+- Input validation.
+- Authentication and authorization.
+- Business logic.
+- Database access.
+- Error handling.
+- Communication with other services.
+- Integration with AI and sensor components.
+
+Implement missing backend functionality when required by the documented project scope.
+
+Do not leave the frontend dependent on endpoints that do not exist.
+
+Do not create fake successful responses.
+
+## Database
+
+Verify:
+
+- Database initialization.
+- Schema consistency.
+- Required tables and relationships.
+- Data persistence.
+- Correct associations between users and their data.
+- CRUD operations.
+- Database paths and configuration.
+- Error handling.
+
+Preserve existing data structures unless a necessary correction is justified.
+
+If database migrations are required, implement them safely and document them.
+
+## Messaging and communication
+
+If the architecture includes messaging brokers, TCP/UDP communication, or other services, verify that they work as expected.
+
+Check the complete communication process rather than testing each component independently.
+
+---
+
+# 8. SINGLE-COMPUTER EXECUTION AND LOCAL DEPLOYMENT
+
+The final application will be executed on **one computer**.
+
+This is a mandatory deployment constraint.
+
+Some components may currently have been tested on separate computers or use developer-specific network addresses.
+
+You must adapt the configuration so the complete application can operate locally on one machine.
+
+Inspect:
+
+- Frontend configuration.
+- Backend configuration.
+- API base URLs.
+- Database paths.
+- AI service URLs.
+- Model paths.
+- Sensor simulator configuration.
+- Messaging broker configuration.
+- TCP/UDP host and port settings.
+- Environment variables.
+- Dependencies.
+- Service startup order.
+- Local networking requirements.
+
+Avoid hardcoded IP addresses belonging to the developers' computers.
+
+Use appropriate local host configuration while respecting the existing architecture.
+
+Do not remove necessary communication layers simply to make local execution easier.
+
+## Startup and shutdown
+
+Provide a reliable way to start the entire application.
+
+If compatible with the existing architecture, create a main launcher or startup script that:
+
+- Checks required dependencies.
+- Initializes the database if necessary.
+- Starts the required services in the correct order.
+- Starts the backend.
+- Starts the AI service.
+- Starts the messaging broker if required.
+- Starts the sensor simulator when appropriate.
+- Provides clear startup information.
+- Detects service failures.
+- Avoids reporting success when a required component has failed.
+
+Provide a corresponding shutdown procedure.
+
+The application must not require the user to manually discover and start undocumented services.
+
+If some services must remain independently started, explain exactly why and provide their commands.
+
+---
+
+# 9. UI/UX CORRECTIONS AND DESIGN QUALITY
+
+Although your main responsibility is completing the software, you must also inspect and correct the interface.
+
+Preserve the existing palette, logo, and visual identity.
+
+Review all pages and correct actual design problems.
+
+Pay particular attention to:
+
+- Consistency between pages.
+- Navigation and sidebar behavior.
+- Typography.
+- Spacing and alignment.
+- Buttons and interactions.
+- Forms and modals.
+- Data tables and cards.
+- Responsive behavior.
+- Accessibility.
+- Loading states.
+- Empty states.
+- Error messages.
+
+The interface must look professional and consistent.
+
+Do not introduce visual changes that break the existing identity.
+
+Do not prioritize cosmetic changes over essential functional work.
+
+---
+
+# 10. TESTING AND QUALITY ASSURANCE
+
+You must test the application at multiple levels.
+
+## 10.1 Technical testing
+
+Verify:
+
+- Dependency installation.
+- Application startup.
+- Database initialization.
+- API availability.
+- Authentication.
+- Frontend/backend integration.
+- Messaging communication.
+- Sensor communication.
+- AI service availability.
+- Model loading.
+- Model inference.
+- Local configuration.
+- Service shutdown.
+
+## 10.2 Functional testing
+
+Test the main user workflows and every documented module.
+
+At minimum, inspect and test every existing page and feature in the project.
+
+For example, where these modules exist:
+
+- Authentication.
+- Dashboard.
+- Plot management.
+- Sensor management.
+- Sensor simulation.
+- Weather.
+- Alerts.
+- AI diagnosis.
+- User profile.
+- Other documented modules.
+
+Verify that each feature performs its intended function.
+
+Do not assume that a page is functional simply because it renders without errors.
+
+## 10.3 End-to-end testing
+
+Test complete workflows that cross multiple components.
+
+Examples:
+
+**Sensor workflow:**
+
+Simulator generates a reading → backend receives it → reading is stored → analysis runs → alert is created or updated when required → frontend displays the result.
+
+**AI diagnosis workflow:**
+
+User selects a specialist → uploads an image → correct model executes → prediction is returned → predicted class and confidence score are displayed.
+
+**Data management workflow:**
+
+User submits a form → frontend validates it → backend processes the request → database stores the data → frontend displays the updated result.
+
+## 10.4 Honest test reporting
+
+Never claim that a feature has been tested if it has not.
+
+Clearly distinguish:
+
+- Implemented and successfully tested.
+- Implemented but not fully tested.
+- Partially implemented.
+- Blocked by an external requirement.
+- Still incomplete.
+
+Do not hide unresolved issues.
+
+---
+
+# 11. REQUIRED DELIVERABLES
+
+You must deliver the following three items.
+
+## DELIVERABLE 1 — COMPLETE UPDATED PROJECT ZIP
+
+Provide the actual updated project as a ZIP archive.
+
+It must include:
+
+- All existing project files that are required.
+- All modified files.
+- All new files.
+- Required configuration files.
+- Integrated model resources.
+- Necessary dependencies or dependency manifests.
+- Database initialization or migration files.
+- Startup and shutdown scripts.
+- Updated documentation.
+
+Preserve a clear and understandable project structure.
+
+Do not provide only snippets, explanations, or partial folders.
+
+The archive must correspond to the final tested version.
+
+## DELIVERABLE 2 — `INSTALLATION_AND_USER_GUIDE.md`
+
+Create a complete installation, configuration, startup, usage, and troubleshooting guide.
+
+This guide must explain how to run the application on one computer, even for someone who did not participate in its development.
+
+Include:
+
+### A. Prerequisites
+
+- Required operating system.
+- Required programming languages and versions.
+- Required frameworks and runtimes.
+- Required software.
+- Required dependencies.
+- Required disk space or hardware resources if relevant.
+
+### B. Installation
+
+- Exact installation commands.
+- Dependency installation.
+- Environment configuration.
+- Database setup.
+- Model setup.
+- Messaging broker setup.
+- Other required service setup.
+
+### C. Configuration
+
+Explain all important environment variables and configuration files.
+
+Include actual values or examples appropriate for local execution.
+
+Do not include real secrets or credentials.
+
+### D. Startup
+
+Provide the exact startup procedure.
+
+Specify:
+
+- Which command to execute.
+- In which folder.
+- In which order.
+- Which services must be running.
+- How to verify successful startup.
+
+If a single launcher is provided, explain how to use it.
+
+### E. Application usage
+
+Explain how to access the application and use its main modules.
+
+Include the diagnostic workflow and sensor simulation workflow.
+
+### F. Shutdown
+
+Explain how to stop the application and its services correctly.
+
+### G. Troubleshooting
+
+Include common errors, their probable causes, and precise solutions.
+
+The instructions must match the actual delivered code and configuration.
+
+## DELIVERABLE 3 — `CHANGELOG_AND_IMPLEMENTATION_REPORT.md`
+
+Create a detailed report describing everything you changed, implemented, integrated, corrected, or removed.
+
+Include:
+
+1. Initial project assessment.
+2. Features already implemented and preserved.
+3. Unfinished features completed.
+4. New functionalities.
+5. Frontend modifications.
+6. Backend modifications.
+7. Database modifications.
+8. API modifications.
+9. AI service modifications.
+10. Integration of `branch_specialist_best.pth`.
+11. Integration of `leaf_specialist_best.pth`.
+12. Diagnostic workflow implementation.
+13. Sensor simulator modifications.
+14. Messaging and communication changes.
+15. Local deployment configuration.
+16. UI/UX corrections.
+17. Bug fixes.
+18. New dependencies.
+19. Files added.
+20. Files modified.
+21. Files removed, if any, with justification.
+22. Tests performed and their results.
+23. Remaining limitations or incomplete work.
+
+For every significant change, explain:
+
+- What was changed.
+- Why it was changed.
+- Which files or modules were affected.
+- How it works.
+- How it was verified.
+
+Be precise and transparent.
+
+---
+
+# 12. STRICT RULES
+
+These rules are mandatory throughout the assignment:
+
+1. Read the complete relevant project documentation before development.
+2. Inspect the complete source-code structure.
+3. Understand the existing architecture before changing it.
+4. Preserve the original project scope.
+5. Preserve the existing color palette and visual identity.
+6. Do not rebuild the application from scratch.
+7. Do not limit your work to design improvements.
+8. You are responsible for actual frontend and backend development.
+9. Complete the documented functionalities, not only their interfaces.
+10. Integrate both provided `.pth` models.
+11. Make the diagnostic workflow genuinely operational.
+12. Make the sensor simulation genuinely operational.
+13. Ensure the simulator communicates with the rest of the application.
+14. Ensure the application works locally on one computer.
+15. Do not leave essential functionality as mock data or inactive placeholders.
+16. Do not invent successful API responses or model predictions.
+17. Do not add unrelated features.
+18. Do not introduce unnecessary technologies.
+19. Do not hardcode developer-specific IP addresses.
+20. Do not silently ignore missing dependencies or configuration.
+21. Do not claim successful tests without executing them.
+22. Do not conceal incomplete functionality.
+23. Document significant modifications.
+24. Ensure the installation guide matches the delivered project.
+25. Ensure the final ZIP contains the complete updated project.
+
+If a technical requirement is missing from the documentation but is essential to make an existing feature work, implement the minimum necessary solution and explain the reason.
+
+If a major ambiguity could change the architecture or project scope, request clarification rather than making an arbitrary decision.
+
+---
+
+# 13. EXPECTED EXECUTION PLAN
+
+Work in the following phases.
+
+### PHASE 1 — COMPLETE PROJECT DISCOVERY
+
+Extract the ZIP, read the documentation, inspect all code, identify dependencies, understand the architecture, and analyze the supplied models.
+
+### PHASE 2 — TECHNICAL AND FUNCTIONAL AUDIT
+
+Compare the documentation with the implementation.
+
+Identify:
+
+- Completed features.
+- Incomplete features.
+- Broken features.
+- Missing integrations.
+- Configuration problems.
+- Deployment problems.
+- UI/UX problems.
+
+### PHASE 3 — IMPLEMENTATION PLAN
+
+Create a prioritized plan based on the original Sprint structure.
+
+Keep the existing project objectives and avoid unnecessary scope expansion.
+
+### PHASE 4 — DEVELOPMENT AND INTEGRATION
+
+Complete the required frontend and backend work.
+
+Fix existing bugs.
+
+Integrate both AI models.
+
+Complete the diagnostic workflow.
+
+Make the sensor simulator functional.
+
+Complete the necessary database, API, and messaging integrations.
+
+### PHASE 5 — LOCAL DEPLOYMENT
+
+Configure all required components to operate on one computer.
+
+Prepare the startup and shutdown procedures.
+
+### PHASE 6 — TESTING
+
+Test each module and the complete end-to-end workflows.
+
+Correct the problems discovered during testing.
+
+### PHASE 7 — DOCUMENTATION AND DELIVERY
+
+Generate the complete updated ZIP and the two required Markdown documents.
+
+Verify the archive and the documentation before delivery.
+
+---
+
+# 14. FINAL ACCEPTANCE CRITERIA
+
+The project is considered successfully completed only when:
+
+- The complete documentation has been analyzed.
+- The entire source code has been inspected.
+- The original architecture and project objectives are respected.
+- All documented functionalities are implemented or their genuine blockers are clearly identified.
+- Every existing application module has been checked.
+- Every essential button, form, and user interaction works.
+- Frontend and backend communicate correctly.
+- Database operations work correctly.
+- The AI service works correctly.
+- `branch_specialist_best.pth` is integrated and executable.
+- `leaf_specialist_best.pth` is integrated and executable.
+- The user can select the correct specialist and obtain an actual prediction.
+- The predicted class and real confidence score are displayed.
+- The sensor simulator generates and transmits data.
+- The backend receives and processes simulated measurements.
+- The analysis and alert workflow operates according to the documentation.
+- All required services communicate correctly.
+- The complete application runs on one computer.
+- The original palette and visual identity are preserved.
+- The main workflows have been tested.
+- No known unresolved critical errors remain.
+- The installation guide is complete and accurate.
+- The implementation report describes the actual changes.
+- The final ZIP contains the complete updated project.
+
+---
+
+# FINAL INSTRUCTION
+
+You are not being asked to act only as a designer or to make the project look finished.
+
+**You are responsible for completing the actual software engineering work.**
+
+Analyze the project deeply, understand its architecture, develop missing code, fix existing code, integrate the provided AI models, complete the sensor simulation, connect all services, test the complete application, and prepare it for local execution on a single computer.
+
+Do not change the project's identity or invent a different application.
+
+Do not stop after the analysis or after proposing a plan.
+
+**The expected outcome is a fully developed, integrated, tested, documented, and executable application — not merely a redesigned interface or a list of recommendations.**
+
+Preserve what works. Complete what is missing. Repair what is broken. Integrate what is disconnected. Verify the complete system. Deliver the actual working project.

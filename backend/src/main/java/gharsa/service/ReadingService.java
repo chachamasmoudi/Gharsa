@@ -10,6 +10,8 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.Map;
+import java.util.function.BooleanSupplier;
+import java.util.function.Consumer;
 
 public class ReadingService {
 
@@ -21,10 +23,24 @@ public class ReadingService {
 
     private final SensorRepository sensors;
     private final SensorEventPublisher publisher;
+    private final BooleanSupplier jmsSubscriberActive;
+    private final Consumer<ReadingEvent> localAnalysis;
 
     public ReadingService(SensorRepository sensors, SensorEventPublisher publisher) {
+        this(sensors, publisher, () -> false, event -> {});
+    }
+
+    public ReadingService(SensorRepository sensors, SensorEventPublisher publisher,
+                          Consumer<ReadingEvent> localAnalysis) {
+        this(sensors, publisher, () -> false, localAnalysis);
+    }
+
+    public ReadingService(SensorRepository sensors, SensorEventPublisher publisher,
+                          BooleanSupplier jmsSubscriberActive, Consumer<ReadingEvent> localAnalysis) {
         this.sensors = sensors;
         this.publisher = publisher;
+        this.jmsSubscriberActive = jmsSubscriberActive;
+        this.localAnalysis = localAnalysis;
     }
 
     public void ingest(SensorMessage m) {
@@ -59,6 +75,10 @@ public class ReadingService {
             }
         }
         sensors.insertReading(s.id(), v, ts);
-        publisher.publish(new ReadingEvent(m.plotId(), m.sensorType(), v, m.unit(), ts));
+        ReadingEvent event = new ReadingEvent(m.plotId(), m.sensorType(), v, m.unit(), ts);
+        boolean publishedToJms = publisher.publish(event);
+        if (!(publishedToJms && jmsSubscriberActive.getAsBoolean())) {
+            localAnalysis.accept(event);
+        }
     }
 }

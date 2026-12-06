@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgriPulse — Organisation du travail par Sprint</title>
+<style>
+:root{--bg:#f5f7f4;--surface:#fff;--ink:#1d2b24;--muted:#66756c;--green:#23734d;--green2:#e8f3ec;--line:#dfe8e1;--blue:#eaf1fb;--blueink:#315b91;--orange:#fff2df;--orangeink:#8b5a16}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Segoe UI",Arial,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:38px 22px 60px}
+header{background:#173f2d;color:white;border-radius:20px;padding:34px;margin-bottom:24px}
+.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:12px;color:#b9d9c5;font-weight:700}
+h1{font-size:32px;line-height:1.2;margin:10px 0}header p{color:#e1eee5;max-width:760px;margin:10px 0 0}
+h2{font-size:22px;margin:30px 0 12px}h3{font-size:17px;margin:0 0 8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:20px;margin:12px 0}
+.lead{font-size:17px}.highlight{background:var(--green2);border-left:4px solid var(--green);padding:15px 18px;border-radius:8px;margin:18px 0}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:14px}.role{border-radius:14px;padding:18px;background:white;border:1px solid var(--line)}
+.role.user{border-top:4px solid var(--green)}.role.friend{border-top:4px solid #6688b7}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:4px 9px;border-radius:30px;background:var(--green2);color:var(--green);margin-bottom:8px}
+.friend .tag{background:var(--blue);color:var(--blueink)}
+ul{padding-left:21px;margin:8px 0}li{margin:5px 0}
+.sprint{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start}
+.sprintnum{background:#edf4ee;color:var(--green);font-weight:800;border-radius:12px;padding:13px;text-align:center}
+.workgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.work{padding:13px;border-radius:10px;background:#f7faf7}
+.work.friendwork{background:#f3f6fb}
+.work small{font-weight:700;color:var(--muted);display:block;margin-bottom:5px}
+.integration{margin-top:10px;background:var(--orange);color:var(--orangeink);padding:10px 13px;border-radius:9px}
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.step{background:white;border:1px solid var(--line);border-radius:12px;padding:14px}
+.step b{display:block;color:var(--green);margin-bottom:5px}
+footer{margin-top:30px;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:700px){.roles,.workgrid{grid-template-columns:1fr}.sprint{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="eyebrow">Projet académique • Développement d'applications réparties</div>
+ <h1>AgriPulse — Organisation du travail par Sprint</h1>
+ <p>Comment les deux membres de l'équipe avancent en parallèle, répartissent les tâches et intègrent progressivement leurs développements.</p>
+</header>
+
+<section class="card">
+ <h2 style="margin-top:0">Le principe</h2>
+ <p class="lead"><strong>Oui : pendant chaque Sprint, les deux membres travaillent en parallèle.</strong> Vous avez le même objectif de Sprint, mais chacun développe des fonctionnalités différentes selon sa responsabilité.</p>
+ <div class="highlight"><strong>Un Sprint = une période de travail commune.</strong> Il ne faut pas attendre que l'un termine tout son travail pour que l'autre commence. Vous développez séparément, vous testez vos modules, puis vous les intégrez régulièrement.</div>
+</section>
+
+<h2>Répartition des responsabilités</h2>
+<div class="roles">
+ <div class="role user">
+  <span class="tag">Membre 1 — Toi</span>
+  <h3>Frontend, IA & intégration Java</h3>
+  <ul>
+   <li>Interface HTML, CSS et JavaScript : Login, Dashboard, parcelles, capteurs, alertes.</li>
+   <li>Service Python FastAPI et modèles de diagnostic des feuilles et branches.</li>
+   <li>Intégration Java → FastAPI (<code>AIIntegrationService</code> et routes IA).</li>
+   <li>Intégration météo Open-Meteo et affichage des résultats IA.</li>
+  </ul>
+ </div>
+ <div class="role friend">
+  <span class="tag">Membre 2 — Ton collègue</span>
+  <h3>Backend Java & communication répartie</h3>
+  <ul>
+   <li>Structure Java/Javalin, authentification et gestion des utilisateurs.</li>
+   <li>Gestion des parcelles, capteurs et base SQLite.</li>
+   <li>Serveur TCP, réception des mesures et simulateur de capteurs.</li>
+   <li>JMS, ActiveMQ Artemis, JNDI, analyse agricole et alertes.</li>
+  </ul>
+ </div>
+</div>
+
+<h2>Travail en parallèle, Sprint par Sprint</h2>
+
+<div class="card sprint">
+ <div class="sprintnum">SPRINT 1</div>
+ <div>
+  <h3>Fondations du projet</h3>
+  <div class="workgrid">
+   <div class="work"><small>TOI</small>Créer la structure frontend et les premières pages. Préparer le projet FastAPI et son environnement.</div>
+   <div class="work friendwork"><small>COLLÈGUE</small>Mettre en place Java/Javalin, la connexion SQLite, le schéma initial et les premières routes d'authentification.</div>
+  </div>
+  <div class="integration"><strong>Intégration :</strong> connecter les formulaires Login/Register aux routes backend lorsque les contrats API sont prêts.</div>
+ </div>
+</div>
+
+<div class="card sprint">
+ <div class="sprintnum">SPRINT 2</div>
+ <div>
+  <h3>Parcelles, capteurs et TCP</h3>
+  <div class="workgrid">
+   <div class="work"><small>TOI</small>Développer les vues Dashboard, parcelles et capteurs. Avancer sur les modèles IA et préparer l'interface de diagnostic.</div>
+   <div class="work friendwork"><small>COLLÈGUE</small>Développer Plot Management, Sensor Management, le serveur TCP et le simulateur des quatre capteurs.</div>
+  </div>
+  <div class="integration"><strong>Intégration :</strong> afficher dans le Dashboard les mesures réellement reçues et enregistrées par le backend.</div>
+ </div>
+</div>
+
+<div class="card sprint">
+ <div class="sprintnum">SPRINT 3</div>
+ <div>
+  <h3>Services métier, JMS et IA</h3>
+  <div class="workgrid">
+   <div class="work"><small>TOI</small>Avancer les modèles feuilles/branches, exposer les endpoints FastAPI, intégrer Java–FastAPI et développer le service météo.</div>
+   <div class="work friendwork"><small>COLLÈGUE</small>Mettre en place JMS/Artemis, les recherches JNDI, le moteur d'analyse agricole et les services d'alertes/recommandations.</div>
+  </div>
+  <div class="integration"><strong>Intégration :</strong> tester les échanges entre services, puis relier les résultats IA, météo et alertes à l'application.</div>
+ </div>
+</div>
+
+<div class="card sprint">
+ <div class="sprintnum">SPRINT 4</div>
+ <div>
+  <h3>Intégration fonctionnelle</h3>
+  <div class="workgrid">
+   <div class="work"><small>TOI</small>Finaliser le Dashboard, les graphiques, l'interface d'upload d'image et l'affichage des diagnostics, météo et alertes.</div>
+   <div class="work friendwork"><small>COLLÈGUE</small>Stabiliser les services backend, les événements JMS, les analyses et les API nécessaires au frontend.</div>
+  </div>
+  <div class="integration"><strong>Intégration :</strong> réaliser des parcours complets : mesure capteur → analyse → alerte, et image → diagnostic IA → résultat affiché.</div>
+ </div>
+</div>
+
+<div class="card sprint">
+ <div class="sprintnum">SPRINT 5</div>
+ <div>
+  <h3>Tests et livraison</h3>
+  <div class="workgrid">
+   <div class="work"><small>TOI</small>Corriger le frontend et l'IA, tester les parcours utilisateur et préparer les captures/démonstrations.</div>
+   <div class="work friendwork"><small>COLLÈGUE</small>Corriger le backend, vérifier TCP/JMS/JNDI, la persistance et les scripts de démarrage.</div>
+  </div>
+  <div class="integration"><strong>Travail commun :</strong> tests end-to-end, résolution des bugs, documentation, préparation de la présentation et vidéo.</div>
+ </div>
+</div>
+
+<h2>Comment collaborer efficacement ?</h2>
+<div class="card">
+ <div class="steps">
+  <div class="step"><b>1. Définir</b>Se mettre d'accord sur les tâches et les contrats API/JSON avant de coder.</div>
+  <div class="step"><b>2. Séparer</b>Travailler sur des branches Git différentes et éviter les modifications simultanées des mêmes fichiers.</div>
+  <div class="step"><b>3. Tester</b>Chaque membre teste son module indépendamment avant de le proposer à l'intégration.</div>
+  <div class="step"><b>4. Intégrer</b>Fusionner régulièrement, tester les échanges et corriger ensemble les problèmes.</div>
+ </div>
+</div>
+
+<div class="highlight">
+ <strong>Exemple concret :</strong> tu peux développer l'écran Dashboard avec des données temporaires pendant que ton collègue développe l'API des capteurs. Dès que l'API est disponible et documentée, tu remplaces les données temporaires par les vraies données. Ainsi, personne ne bloque l'autre.
+</div>
+
+<h2>Points importants à ne pas oublier</h2>
+<div class="card">
+ <ul>
+  <li>Définir tôt les routes REST, les formats JSON et les messages JMS.</li>
+  <li>Se mettre d'accord sur la manière d'enregistrer les routes dans l'application Java, afin d'éviter les conflits dans <code>App.java</code>.</li>
+  <li>Se mettre d'accord sur le schéma SQLite avant que chacun développe ses fonctionnalités.</li>
+  <li>Ne pas confondre le diagnostic IA des images avec l'analyse agricole basée sur les mesures des capteurs : ce sont deux traitements distincts.</li>
+  <li>Prévoir une intégration continue pendant les Sprints, et pas uniquement à la fin du projet.</li>
+ </ul>
+</div>
+
+<footer>AgriPulse • Plan de collaboration proposé pour une équipe de deux membres</footer>
+</div>
+</body>
+</html>

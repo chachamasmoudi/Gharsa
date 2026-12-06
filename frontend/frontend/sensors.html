@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capteurs | Gharsa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/dashboard.css?v=20261206_hdr">
+    <link rel="stylesheet" href="css/module-pages.css?v=20261206_s">
+    <script>if (localStorage.getItem("gharsa_sidebar_collapsed") === "true") document.documentElement.classList.add("sidebar-collapsed");</script>
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+            <a href="dashboard.html" class="brand" title="Gharsa">
+                <span class="brand-logo-wrap">
+                    <img src="assets/gharsa-logo.png" alt="Gharsa" class="brand-logo-img">
+                </span>
+            </a>
+            <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Réduire la barre latérale" aria-expanded="true" title="Réduire le menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
+        </div>
+        <div class="sidebar-label">MENU PRINCIPAL</div>
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="dashboard.html" class="nav-link"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+            <a href="parcels.html" class="nav-link"><span class="nav-icon">▦</span><span>Mes parcelles</span></a>
+            <a href="sensors.html" class="nav-link active" aria-current="page"><span class="nav-icon">⌁</span><span>Capteurs</span></a>
+            <a href="weather.html" class="nav-link"><span class="nav-icon">☼</span><span>Météo</span></a>
+            <a href="alerts.html" class="nav-link"><span class="nav-icon">♧</span><span>Alertes</span></a>
+            <a href="ai-diagnosis.html" class="nav-link"><span class="nav-icon">✧</span><span>Diagnostic IA</span></a>
+        </nav>
+        <div class="sidebar-bottom">
+            <a href="profile.html" class="nav-link"><span class="nav-icon">◉</span><span>Mon profil</span></a>
+            <button class="nav-link logout-button" id="logoutButton"><span class="nav-icon">↪</span><span>Déconnexion</span></button>
+            <div class="sidebar-footer"><span class="footer-dot" aria-hidden="true"></span><span>Plateforme agricole Gharsa</span></div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Ouvrir la navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+
+            <div class="breadcrumb">
+                <span>Gestion agricole</span>
+                <span class="breadcrumb-separator">/</span>
+                <strong>Capteurs</strong>
+            </div>
+
+            <div class="topbar-actions">
+                <span class="today-date" id="currentDate">Aujourd'hui</span>
+
+                <div class="user-profile">
+                    <div class="avatar" id="userAvatar">G</div>
+                    <div class="user-details">
+                        <strong id="userName">Agriculteur</strong>
+                        <span id="userRole">Agriculteur</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="module-main">
+        <header class="module-header">
+            <div>
+                <h1>Mes capteurs</h1>
+                <p>Consultez les dernières mesures réelles et l'historique paginé de vos parcelles.</p>
+            </div>
+            <button type="button" class="module-button secondary" id="refreshButton">↻ Actualiser</button>
+        </header>
+
+        <section class="module-stats">
+            <article class="module-stat"><span>Parcelles</span><strong id="plotCount">—</strong></article>
+            <article class="module-stat"><span>Capteurs trouvés</span><strong id="sensorCount">—</strong></article>
+            <article class="module-stat"><span>Capteurs actifs</span><strong id="activeCount">—</strong></article>
+        </section>
+
+        <div id="sensorMessage" class="module-message" role="status" hidden></div>
+
+        <!-- Section A: Vue d'ensemble des 4 capteurs -->
+        <section class="module-panel" aria-labelledby="sensorsOverviewTitle">
+            <div class="panel-heading">
+                <div>
+                    <h2 id="sensorsOverviewTitle">Vue d'ensemble</h2>
+                    <p id="overviewSubtitle">Dernière mesure enregistrée et état d'analyse pour la parcelle sélectionnée.</p>
+                </div>
+                <select id="plotSelect" class="module-select" aria-label="Choisir une parcelle">
+                    <option value="">Chargement...</option>
+                </select>
+            </div>
+            <div id="sensorLoading" class="module-loading">Chargement des capteurs...</div>
+            <div id="sensorGrid" class="sensor-grid sensor-grid-quad"></div>
+            <div id="sensorEmpty" class="module-empty" hidden>
+                <div class="empty-symbol">⌁</div>
+                <h3>Aucun capteur trouvé</h3>
+                <p>Aucun capteur n'est associé à cette parcelle dans la base de données.</p>
+            </div>
+        </section>
+
+        <!-- Section B: Historique des mesures avec pagination serveur -->
+        <section class="module-panel readings-panel" aria-labelledby="readingsHistoryTitle">
+            <div class="panel-heading">
+                <div>
+                    <h2 id="readingsHistoryTitle">Historique des mesures</h2>
+                    <p>Mesures persistées en base, triées de la plus récente à la plus ancienne.</p>
+                </div>
+                <div class="readings-toolbar">
+                    <label class="readings-filter-field">
+                        <span>Capteur</span>
+                        <select id="sensorTypeSelect" class="module-select readings-filter-select">
+                            <option value="">Tous les capteurs</option>
+                        </select>
+                    </label>
+                    <label class="readings-filter-field">
+                        <span>Par page</span>
+                        <select id="readingPageSize" class="module-select alerts-filter-size">
+                            <option value="10" selected>10</option>
+                            <option value="15">15</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+
+            <div id="readingsLoading" class="module-loading">Chargement des mesures...</div>
+
+            <div class="table-wrap" id="readingsTableWrap" hidden>
+                <table class="module-table readings-table">
+                    <thead>
+                    <tr>
+                        <th>Date et heure</th>
+                        <th>Capteur</th>
+                        <th>Valeur</th>
+                        <th>Unité</th>
+                        <th>État / Interprétation</th>
+                    </tr>
+                    </thead>
+                    <tbody id="readingsBody"></tbody>
+                </table>
+            </div>
+
+            <div id="readingsEmpty" class="module-empty" hidden>
+                <h3>Aucune mesure disponible</h3>
+                <p>Les mesures apparaîtront lorsqu'elles seront transmises et enregistrées par le backend.</p>
+            </div>
+
+            <nav class="alerts-pagination" id="readingsPagination" aria-label="Pagination des mesures" hidden>
+                <button type="button" id="readingsPrevBtn" class="module-button secondary">← Précédent</button>
+                <span id="readingsPaginationInfo" class="pagination-info">Page 1 sur 1 — 10 mesures par page</span>
+                <button type="button" id="readingsNextBtn" class="module-button secondary">Suivant →</button>
+            </nav>
+        </section>
+        </div>
+    </main>
+</div>
+
+<script src="js/shell.js?v=20261206_hdr"></script>
+<script src="js/api.js?v=20261206_s"></script>
+<script src="js/sensors.js?v=20261206_s"></script>
+</body>
+</html>

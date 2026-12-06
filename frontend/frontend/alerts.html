@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Alertes | Gharsa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/dashboard.css?v=20261206_hdr">
+    <link rel="stylesheet" href="css/module-pages.css?v=20261206">
+    <script>if (localStorage.getItem("gharsa_sidebar_collapsed") === "true") document.documentElement.classList.add("sidebar-collapsed");</script>
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+            <a href="dashboard.html" class="brand" title="Gharsa">
+                <span class="brand-logo-wrap">
+                    <img src="assets/gharsa-logo.png" alt="Gharsa" class="brand-logo-img">
+                </span>
+            </a>
+            <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Réduire la barre latérale" aria-expanded="true" title="Réduire le menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
+        </div>
+        <div class="sidebar-label">MENU PRINCIPAL</div>
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="dashboard.html" class="nav-link"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+            <a href="parcels.html" class="nav-link"><span class="nav-icon">▦</span><span>Mes parcelles</span></a>
+            <a href="sensors.html" class="nav-link"><span class="nav-icon">⌁</span><span>Capteurs</span></a>
+            <a href="weather.html" class="nav-link"><span class="nav-icon">☼</span><span>Météo</span></a>
+            <a href="alerts.html" class="nav-link active" aria-current="page"><span class="nav-icon">♧</span><span>Alertes</span></a>
+            <a href="ai-diagnosis.html" class="nav-link"><span class="nav-icon">✧</span><span>Diagnostic IA</span></a>
+        </nav>
+        <div class="sidebar-bottom">
+            <a href="profile.html" class="nav-link"><span class="nav-icon">◉</span><span>Mon profil</span></a>
+            <button class="nav-link logout-button" id="logoutButton"><span class="nav-icon">↪</span><span>Déconnexion</span></button>
+            <div class="sidebar-footer"><span class="footer-dot"></span><span>Plateforme agricole Gharsa</span></div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Ouvrir la navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+
+            <div class="breadcrumb">
+                <span>Gestion agricole</span>
+                <span class="breadcrumb-separator">/</span>
+                <strong>Alertes</strong>
+            </div>
+
+            <div class="topbar-actions">
+                <span class="today-date" id="currentDate">Aujourd'hui</span>
+
+                <div class="user-profile">
+                    <div class="avatar" id="userAvatar">G</div>
+                    <div class="user-details">
+                        <strong id="userName">Agriculteur</strong>
+                        <span id="userRole">Agriculteur</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="module-main">
+        <header class="module-header">
+            <div>
+                <h1>Centre des alertes</h1>
+                <p>Chaque nouvelle alerte reste « Non lue » jusqu'à son traitement explicite.</p>
+            </div>
+            <div class="alerts-toolbar">
+                <select id="plotSelect" class="module-select" aria-label="Parcelle">
+                    <option value="">Chargement...</option>
+                </select>
+                <button type="button" id="refreshAlertsBtn" class="module-button secondary">↻ Actualiser</button>
+            </div>
+        </header>
+
+        <div id="alertMessage" class="module-message" role="status" hidden></div>
+
+        <!-- Summary counters -->
+        <div class="module-stats alerts-stats-grid">
+            <article class="module-stat">
+                <span>Total</span>
+                <strong id="total">—</strong>
+            </article>
+            <article class="module-stat">
+                <span>Non lues</span>
+                <strong id="open">—</strong>
+            </article>
+            <article class="module-stat">
+                <span>Critiques non lues</span>
+                <strong id="criticalOpen">—</strong>
+            </article>
+            <article class="module-stat">
+                <span>Traitées</span>
+                <strong id="closed">—</strong>
+            </article>
+        </div>
+
+        <!-- Section A: Nouvelles alertes (OPEN / Non lues) -->
+        <section class="module-panel alerts-unread-panel" aria-labelledby="unreadSectionTitle">
+            <div class="panel-heading">
+                <div>
+                    <h2 id="unreadSectionTitle">Nouvelles alertes</h2>
+                    <p>Alertes actives nécessitant votre attention (priorité aux alertes critiques).</p>
+                </div>
+                <span class="status-pill status-pending" id="unreadBadge">0 non lue(s)</span>
+            </div>
+
+            <div id="unreadLoading" class="module-loading" hidden>Chargement des nouvelles alertes…</div>
+
+            <div class="table-wrap" id="unreadTableWrap" hidden>
+                <table class="module-table alerts-table">
+                    <thead>
+                    <tr>
+                        <th>Niveau</th>
+                        <th>Capteur</th>
+                        <th>Message</th>
+                        <th>Statut</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody id="unreadBody"></tbody>
+                </table>
+            </div>
+
+            <div id="unreadEmpty" class="module-empty alerts-empty-ok" hidden>
+                <div class="empty-symbol">✓</div>
+                <h3>Aucune nouvelle alerte. Votre exploitation est à jour.</h3>
+                <p>Toutes les alertes détectées pour cette parcelle ont été traitées.</p>
+            </div>
+        </section>
+
+        <!-- Section B: Historique des alertes (CLOSED / Traitées + Server-Side Pagination) -->
+        <section class="module-panel alerts-history-panel" aria-labelledby="historySectionTitle">
+            <div class="panel-heading">
+                <div>
+                    <h2 id="historySectionTitle">Historique des alertes</h2>
+                    <p>Alertes déjà traitées, conservées pour le suivi de la parcelle.</p>
+                </div>
+                <span class="status-pill status-inactive" id="historyBadge">0 traitée(s)</span>
+            </div>
+
+            <div class="alerts-filters">
+                <label class="alerts-filter-field">
+                    <span>Niveau</span>
+                    <select id="levelFilter" class="module-select alerts-filter-select">
+                        <option value="ALL">Tous les niveaux</option>
+                        <option value="CRITICAL">CRITICAL</option>
+                        <option value="WARNING">WARNING</option>
+                    </select>
+                </label>
+                <label class="alerts-filter-field">
+                    <span>Capteur</span>
+                    <select id="sensorFilter" class="module-select alerts-filter-select">
+                        <option value="ALL">Tous les capteurs</option>
+                        <option value="SOIL_MOISTURE">Humidité du sol</option>
+                        <option value="SOIL_TEMPERATURE">Température du sol</option>
+                        <option value="AIR_HUMIDITY">Humidité de l'air</option>
+                        <option value="LIGHT_INTENSITY">Luminosité</option>
+                    </select>
+                </label>
+                <label class="alerts-filter-field">
+                    <span>Du</span>
+                    <input type="date" id="fromFilter" class="module-select alerts-filter-date">
+                </label>
+                <label class="alerts-filter-field">
+                    <span>Au</span>
+                    <input type="date" id="toFilter" class="module-select alerts-filter-date">
+                </label>
+                <label class="alerts-filter-field">
+                    <span>Par page</span>
+                    <select id="pageSizeSelect" class="module-select alerts-filter-size">
+                        <option value="10" selected>10</option>
+                        <option value="15">15</option>
+                    </select>
+                </label>
+                <button type="button" id="resetFiltersBtn" class="module-button secondary alerts-reset-btn">Réinitialiser</button>
+            </div>
+
+            <div id="historyLoading" class="module-loading" hidden>Chargement de l'historique…</div>
+
+            <div class="table-wrap" id="historyTableWrap" hidden>
+                <table class="module-table alerts-table">
+                    <thead>
+                    <tr>
+                        <th>Niveau</th>
+                        <th>Capteur</th>
+                        <th>Message</th>
+                        <th>Statut</th>
+                        <th>Dates</th>
+                    </tr>
+                    </thead>
+                    <tbody id="historyBody"></tbody>
+                </table>
+            </div>
+
+            <div id="historyEmpty" class="module-empty" hidden>
+                <h3>Aucune alerte dans l'historique</h3>
+                <p>Aucune alerte traitée ne correspond aux filtres sélectionnés.</p>
+            </div>
+
+            <nav class="alerts-pagination" id="historyPagination" aria-label="Pagination de l'historique" hidden>
+                <button type="button" id="prevPageBtn" class="module-button secondary">← Précédent</button>
+                <span id="paginationInfo" class="pagination-info">Page 1 sur 1 — 10 alertes par page</span>
+                <button type="button" id="nextPageBtn" class="module-button secondary">Suivant →</button>
+            </nav>
+        </section>
+        </div>
+    </main>
+</div>
+
+<script src="js/shell.js?v=20261206_hdr"></script>
+<script src="js/api.js?v=20261206"></script>
+<script src="js/alerts.js?v=20261206"></script>
+</body>
+</html>

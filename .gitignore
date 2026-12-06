@@ -1,4 +1,30 @@
+﻿# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Java
 backend/target/
-backend/data/*.db
-.idea/
 sensor-nodes/target/
+*.class
+
+# IDE
+.idea/
+.vscode/
+
+# Local databases
+backend/data/*.db
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Temporary files
+*.log
+
+# User uploaded files
+backend/uploads/*
+!backend/uploads/.gitkeep

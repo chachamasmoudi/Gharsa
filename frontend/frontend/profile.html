@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <title>Mon profil | Gharsa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/dashboard.css?v=20261206_hdr">
+    <link rel="stylesheet" href="css/module-pages.css">
+    <link rel="stylesheet" href="css/profile.css?v=20261206_3">
+    <script>if (localStorage.getItem("gharsa_sidebar_collapsed") === "true") document.documentElement.classList.add("sidebar-collapsed");</script>
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <a href="dashboard.html" class="brand" title="Gharsa">
+                    <span class="brand-logo-wrap">
+                        <img src="assets/gharsa-logo.png" alt="Gharsa" class="brand-logo-img">
+                    </span>
+                </a>
+                <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Réduire la barre latérale" aria-expanded="true" title="Réduire le menu">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+            <div class="sidebar-label">MENU PRINCIPAL</div>
+            <nav class="navigation" aria-label="Navigation principale">
+                <a href="dashboard.html" class="nav-link"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+                <a href="parcels.html" class="nav-link"><span class="nav-icon">▦</span><span>Mes parcelles</span></a>
+                <a href="sensors.html" class="nav-link"><span class="nav-icon">⌁</span><span>Capteurs</span></a>
+                <a href="weather.html" class="nav-link"><span class="nav-icon">☼</span><span>Météo</span></a>
+                <a href="alerts.html" class="nav-link"><span class="nav-icon">♧</span><span>Alertes</span></a>
+                <a href="ai-diagnosis.html" class="nav-link"><span class="nav-icon">✧</span><span>Diagnostic
+                        IA</span></a>
+            </nav>
+            <div class="sidebar-bottom">
+                <a href="profile.html" class="nav-link active" aria-current="page"><span
+                        class="nav-icon">◉</span><span>Mon profil</span></a>
+                <button class="nav-link logout-button" id="logoutButton"><span
+                        class="nav-icon">↪</span><span>Déconnexion</span></button>
+                <div class="sidebar-footer"><span class="footer-dot" aria-hidden="true"></span><span>Plateforme agricole
+                        Gharsa</span></div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Ouvrir la navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+
+                <div class="breadcrumb">
+                    <span>Compte</span>
+                    <span class="breadcrumb-separator">/</span>
+                    <strong>Mon profil</strong>
+                </div>
+
+                <div class="topbar-actions">
+                    <span class="today-date" id="currentDate">Aujourd'hui</span>
+
+                    <div class="user-profile">
+                        <div class="avatar" id="userAvatar">G</div>
+                        <div class="user-details">
+                            <strong id="userName">Agriculteur</strong>
+                            <span id="userRole">Agriculteur</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="module-main profile-main">
+            <div class="profile-container">
+                <header class="module-header profile-header">
+                    <div>
+                        <h1>Mon profil</h1>
+                        <p>Consultez et gérez les informations de votre compte Gharsa.</p>
+                    </div>
+                </header>
+
+                <div id="profileMessage" class="module-message" role="status" hidden></div>
+
+                <!-- Carte principale d'identité -->
+                <section class="profile-identity-card" aria-labelledby="profileName">
+                    <div class="profile-identity-main">
+                        <div class="profile-avatar" id="profileAvatar">G</div>
+                        <div class="profile-identity-body">
+                            <div class="profile-identity-title-row">
+                                <h2 id="profileName">Chargement...</h2>
+                                <span class="profile-role-pill" id="profileRoleBadge">Utilisateur</span>
+                            </div>
+                            <p class="profile-identity-email" id="profileEmail">—</p>
+                            <div class="profile-session-indicator" id="profileActiveSession" hidden>
+                                <span class="profile-live-dot" aria-hidden="true"></span>
+                                <span>Session active</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-identity-actions">
+                        <button type="button" id="profileLogoutBtn" class="profile-logout-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                <polyline points="16 17 21 12 16 7" />
+                                <line x1="21" x2="9" y1="12" y2="12" />
+                            </svg>
+                            <span>Se déconnecter</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Section secondaire compacte -->
+                <section class="profile-secondary-card" aria-labelledby="accountDetailsTitle">
+                    <div class="profile-secondary-head">
+                        <h2 id="accountDetailsTitle">Informations complémentaires du compte</h2>
+                    </div>
+
+                    <div class="profile-details-grid">
+                        <article class="profile-detail-tile">
+                            <span class="detail-tile-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                </svg>
+                            </span>
+                            <div class="detail-tile-body">
+                                <span class="detail-tile-label">Rôle</span>
+                                <strong class="detail-tile-value" id="detailRole">Utilisateur</strong>
+                            </div>
+                        </article>
+
+                        <article class="profile-detail-tile">
+                            <span class="detail-tile-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="9" />
+                                    <path d="m9 12 2 2 4-4" />
+                                </svg>
+                            </span>
+                            <div class="detail-tile-body">
+                                <span class="detail-tile-label">État de la session</span>
+                                <strong class="detail-tile-value" id="detailSessionState">Vérification…</strong>
+                            </div>
+                        </article>
+                    </div>
+
+                </section>
+            </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/shell.js?v=20261206_hdr"></script>
+    <script src="js/api.js"></script>
+    <script src="js/profile.js?v=20261206_3"></script>
+</body>
+
+</html>

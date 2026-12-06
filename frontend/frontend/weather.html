@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Météo | Gharsa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/dashboard.css?v=20261206_hdr">
+    <link rel="stylesheet" href="css/module-pages.css">
+    <script>if (localStorage.getItem("gharsa_sidebar_collapsed") === "true") document.documentElement.classList.add("sidebar-collapsed");</script>
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+            <a href="dashboard.html" class="brand" title="Gharsa">
+                <span class="brand-logo-wrap">
+                    <img src="assets/gharsa-logo.png" alt="Gharsa" class="brand-logo-img">
+                </span>
+            </a>
+            <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Réduire la barre latérale" aria-expanded="true" title="Réduire le menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
+        </div>
+        <div class="sidebar-label">MENU PRINCIPAL</div>
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="dashboard.html" class="nav-link"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+            <a href="parcels.html" class="nav-link"><span class="nav-icon">▦</span><span>Mes parcelles</span></a>
+            <a href="sensors.html" class="nav-link"><span class="nav-icon">⌁</span><span>Capteurs</span></a>
+            <a href="weather.html" class="nav-link active" aria-current="page"><span class="nav-icon">☼</span><span>Météo</span></a>
+            <a href="alerts.html" class="nav-link"><span class="nav-icon">♧</span><span>Alertes</span></a>
+            <a href="ai-diagnosis.html" class="nav-link"><span class="nav-icon">✧</span><span>Diagnostic IA</span></a>
+        </nav>
+        <div class="sidebar-bottom">
+            <a href="profile.html" class="nav-link"><span class="nav-icon">◉</span><span>Mon profil</span></a>
+            <button class="nav-link logout-button" id="logoutButton"><span class="nav-icon">↪</span><span>Déconnexion</span></button>
+        <div class="sidebar-footer"><span class="footer-dot" aria-hidden="true"></span><span>Plateforme agricole Gharsa</span></div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Ouvrir la navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+
+            <div class="breadcrumb">
+                <span>Gestion agricole</span>
+                <span class="breadcrumb-separator">/</span>
+                <strong>Météo</strong>
+            </div>
+
+            <div class="topbar-actions">
+                <span class="today-date" id="currentDate">Aujourd'hui</span>
+
+                <div class="user-profile">
+                    <div class="avatar" id="userAvatar">G</div>
+                    <div class="user-details">
+                        <strong id="userName">Agriculteur</strong>
+                        <span id="userRole">Agriculteur</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="module-main">
+        <header class="module-header">
+            <div>
+                <h1>Météo agricole</h1>
+                <p>Consultez les conditions météorologiques de vos parcelles.</p>
+            </div>
+            <button class="module-button secondary" id="refreshWeather">↻ Actualiser</button>
+        </header>
+
+        <section class="module-panel">
+            <div class="panel-heading">
+                <div><h2>Localisation</h2><p>Sélectionnez une parcelle avec des coordonnées GPS.</p></div>
+                <select id="weatherPlot" class="module-select"><option value="">Chargement...</option></select>
+            </div>
+            <div id="weatherMessage" class="module-message" hidden></div>
+            <div id="weatherLoading" class="module-loading">Chargement des données météo...</div>
+
+            <div id="weatherContent" hidden>
+                <div class="weather-hero">
+                    <div>
+                        <span class="weather-caption">CONDITIONS ACTUELLES</span>
+                        <h2 id="weatherLocation">—</h2>
+                        <p id="weatherDescription">—</p>
+                    </div>
+                    <div class="weather-temperature">
+                        <span id="weatherIcon">☀</span>
+                        <strong id="temperature">—</strong>
+                    </div>
+                </div>
+
+                <div class="weather-grid">
+                    <article class="weather-metric"><span>Ressenti</span><strong id="feelsLike">—</strong></article>
+                    <article class="weather-metric"><span>Humidité</span><strong id="humidity">—</strong></article>
+                    <article class="weather-metric"><span>Vent</span><strong id="wind">—</strong></article>
+                    <article class="weather-metric"><span>Précipitations</span><strong id="rain">—</strong></article>
+                </div>
+
+                <div class="forecast-heading"><h2>Prévisions journalières</h2><span>7 jours</span></div>
+                <div class="forecast-grid" id="forecastGrid"></div>
+            </div>
+        </section>
+        </div>
+    </main>
+</div>
+<script src="js/shell.js?v=20261206_hdr"></script>
+    <script src="js/api.js"></script>
+<script src="js/weather.js"></script>
+</body>
+</html>

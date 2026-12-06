@@ -1,6 +1,6 @@
 package gharsa.analysis;
 
-/** Niveau d'état d'un capteur ou d'une parcelle. L'ordre compte : HEALTHY < WARNING < CRITICAL. */
+/** Niveau d'état d'un capteur ou d'une parcelle. L'ordre compte : INSUFFICIENT_DATA < HEALTHY < WARNING < CRITICAL. */
 public enum Level {
-    HEALTHY, WARNING, CRITICAL
+    INSUFFICIENT_DATA, HEALTHY, WARNING, CRITICAL
 }

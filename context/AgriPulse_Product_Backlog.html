@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriPulse — Product Backlog & Sprint Planning</title>
+<style>
+:root{--bg:#f4f7f5;--surface:#fff;--ink:#182522;--muted:#687873;--line:#e2eae5;--green:#167a58;--green-soft:#e8f5ef;--blue:#2866a5;--blue-soft:#eaf2fb;--amber:#a66b13;--amber-soft:#fff5df;--shadow:0 8px 28px rgba(24,55,42,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:32px 22px 60px}
+header{background:linear-gradient(120deg,#123f31,#197354);color:#fff;border-radius:22px;padding:34px;box-shadow:var(--shadow)}
+.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;opacity:.8;font-weight:700}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:10px 0}
+header p{max-width:760px;color:#d8eee4;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pill{border:1px solid #ffffff45;border-radius:30px;padding:6px 12px;font-size:12px}
+section{margin-top:28px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:14px}h2{font-size:23px;margin:0}h3{font-size:17px;margin:0 0 8px}.sub{color:var(--muted);font-size:13px;margin:4px 0 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:var(--shadow)}.card h3{display:flex;align-items:center;gap:8px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block}.blue{background:var(--blue)}.green{background:var(--green)}.amber{background:var(--amber)}
+ul{padding-left:19px;margin:9px 0 0}li{margin:5px 0}.tag{display:inline-block;border-radius:20px;padding:3px 9px;font-size:11px;font-weight:700}.tag.high{background:#fcebea;color:#a53e35}.tag.medium{background:var(--amber-soft);color:var(--amber)}.tag.common{background:#f0edf9;color:#65519b}
+.table-wrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f0f5f2;color:#52635c;font-size:12px;text-transform:uppercase;letter-spacing:.04em}tbody tr:hover{background:#f8fbf9}td:first-child{font-weight:700;color:var(--green);white-space:nowrap}.sp{text-align:center;font-weight:800;font-variant-numeric:tabular-nums}.owner{white-space:nowrap;font-size:13px}.priority{white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.stat small{display:block;color:var(--muted)}.number{font-size:32px;font-weight:800;letter-spacing:-.04em;margin:3px 0}.bar{height:9px;background:#edf1ee;border-radius:20px;overflow:hidden;margin-top:10px}.fill{height:100%;border-radius:20px}.fill.blue{width:39.6%}.fill.green{width:39.6%}
+.sprints{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.sprint{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px}.sprint b{color:var(--green);font-size:12px}.sprint p{margin:7px 0 0;font-size:13px;color:#52635c}
+.done{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px}.done label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer}.done input{accent-color:var(--green);margin-top:5px}
+.note{border-left:4px solid #d6a34a;background:#fff8e9;padding:13px 16px;border-radius:0 10px 10px 0;color:#624a22;margin-top:14px}
+footer{margin-top:28px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:850px){.cards,.stats{grid-template-columns:1fr}.sprints{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.wrap{padding:15px 12px 35px}header{padding:24px 20px}.sprints{grid-template-columns:1fr}.section-head{display:block}}
+@media print{body{background:#fff}.wrap{max-width:none;padding:0}header,.card,.stat,.table-wrap,.sprint,.done{box-shadow:none;break-inside:avoid}section{break-inside:auto}.table-wrap{overflow:visible}table{min-width:0;font-size:10px}th,td{padding:6px}button{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Projet académique · Développement d'applications réparties</div>
+  <h1>AgriPulse</h1>
+  <p>Product Backlog, répartition des responsabilités et Sprint Planning — une plateforme distribuée de surveillance agricole et de diagnostic des maladies de l'olivier.</p>
+  <div class="meta"><span class="pill">Équipe : 2 étudiantes</span><span class="pill">Estimation : Fibonacci</span><span class="pill">Total : 132 Story Points</span></div>
+</header>
+
+<section>
+  <div class="section-head"><div><h2>1. Répartition des responsabilités</h2><p class="sub">Répartition selon le découpage convenu entre les deux membres.</p></div></div>
+  <div class="cards">
+    <article class="card">
+      <h3><span class="dot blue"></span> Toi — Frontend, AI & Integration</h3>
+      <ul>
+        <li>Frontend HTML, CSS et JavaScript : Login, Register, Dashboard et vues des parcelles.</li>
+        <li>Visualisation des capteurs, météo, alertes et recommandations.</li>
+        <li>Interface AI Diagnosis et téléchargement des images.</li>
+        <li>Python / FastAPI et intégration des modèles Olive Leaf et Olive Branch.</li>
+        <li><code>AIIntegrationService</code>, <code>AIRoutes</code> et communication Java–Python.</li>
+        <li><code>WeatherService</code>, endpoints météo et AI.</li>
+        <li>Sauvegarde et affichage des résultats de diagnostic AI.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3><span class="dot green"></span> Ton amie — Core Backend & Distributed Systems</h3>
+      <ul>
+        <li>Java 17 / Javalin : structure du backend et configuration.</li>
+        <li>Authentication, gestion des parcelles et des capteurs.</li>
+        <li>SQLite / JDBC, schéma, Models, DTOs et Repositories principaux.</li>
+        <li>Création automatique des quatre capteurs par parcelle.</li>
+        <li>TCP Socket Server et Virtual Sensor Simulator.</li>
+        <li>JMS, ActiveMQ Artemis, Topics, Subscribers et JNDI.</li>
+        <li>Agricultural Analysis Engine, Alert Service et Recommendation Service.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3><span class="dot amber"></span> Travail commun</h3>
+      <ul>
+        <li>Définition des contrats API, JSON et événements JMS.</li>
+        <li>Intégration des modules et résolution des conflits.</li>
+        <li>Tests end-to-end et validation sur Windows.</li>
+        <li>GitHub, revues de code et documentation.</li>
+        <li>Présentation, vidéo de démonstration et préparation à la soutenance.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="section-head"><div><h2>2. Product Backlog</h2><p class="sub">28 User Stories — estimations initiales à affiner après inspection du code existant.</p></div></div>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>ID</th><th>User Story</th><th>Responsable</th><th>SP</th><th>Priorité</th></tr></thead>
+    <tbody>
+      <tr><td>US01</td><td>En tant qu'utilisateur, je veux créer un compte (Register).</td><td class="owner">Amie</td><td class="sp">5</td><td class="priority"><span class="tag high">Haute</span></td></tr>
+      <tr><td>US02</td><td>En tant qu'utilisateur, je veux me connecter (Login).</td><td class="owner">Amie</td><td class="sp">3</td><td><span class="tag high">Haute</span></td></tr>
+      <tr><td>US03</td><td>En tant qu'utilisateur, je veux gérer mon profil.</td><td class="owner">Amie</td><td class="sp">2</td><td><span class="tag medium">Moyenne</span></td></tr>
+      <tr><td>US04</td><td>En tant qu'utilisateur, je veux créer et gérer mes parcelles.</td><td class="owner">Amie</td><td class="sp">5</td><td><span class="tag high">Haute</span></td></tr>
+      <tr><td>US05</td><td>En tant que système, je veux initialiser les quatre capteurs de chaque parcelle.</td><td class="owner">Amie</td><td class="sp">3</td><td><span class="tag high">Haute</span></td></tr>
+      <tr><td>US06</td><td>En tant que système, je veux enregistrer les mesures des capteurs dans SQLite.</td><td class="owner">Amie</td><td class="sp">5</td><td><span class="tag high">Haute</span></td></tr>
+      <tr><td>US07</td><td>En tant que système, je veux recevoir les mesures via TCP Socket.</td><td class="owner">Amie</td><td class="sp">8</td><td><span class="tag high">Haute</span></td></tr>
+      <tr><td>US08</td><td>En tant que système, je veux simuler les quatre capteurs virtuels.</td><td class="owner">Amie</td><td class="sp">5</td><td><span class="tag high">Haute</span></td></tr>
+      <tr><td>US09</td><td>En tant que système, je veux publier les événements avec JMS.</td><td class="owner">Amie</td><td class="sp">5</td><td><span class="tag high">Haute</span></td></tr>
+      <tr><td>US10</td><td>En tant que système, je veux découvrir les ressources JMS via JNDI.</td><td class="owner">Amie</td><td class="sp">3</td><td><span class="tag high">Haute</span></td></tr>
+      <tr><td>US11</td><td>En tant que système, je veux analyser les mesures agricoles.</td><td class="owner">Amie</td><td class="sp">8</td><td><span class="tag high">Haute</span></td></tr>
+      <tr><td>US12</td><td>En tant qu'utilisateur, je veux recevoir des alertes agricoles.</td><td class="owner">Amie</td><td class="sp">5</td><td><span class="tag high">Haute</span></td></tr>
+      <tr><td>US13</td><td>En tant qu'utilisateur, je veux obtenir des recommandations agricoles.</td><td class="owner">Amie</td><td class="sp">5</td><td><span class="tag medium">Moyenne</span></td></tr>
+      <tr><td>US14</td><td>En tant que système, je veux récupérer les données météo depuis Open-Meteo.</td><td class="owner">Toi</td><td class="sp">5</td><td><span class="tag high">Haute</span></td></tr>
+      <tr><td>US15</td><td>En tant qu'utilisateur, je veux analyser une image de feuille d'olivier.</td><td class="owner">Toi</td><td class="sp">8</td><td><span class="tag high">Haute</span></td></tr>
+      <tr><td>US16</td><td>En tant qu'utilisateur, je veux analyser une image de branche d'olivier.</td><td class="owner">Toi</td><td class="sp">8</td><td><span class="tag high">Haute</span></td></tr>
+      <tr><td>US17</td><td>En tant que système, je veux exposer les modèles AI via FastAPI.</td><td class="owner">Toi</td><td class="sp">5</td><td><span class="tag high">Haute</span></td></tr>
+      <tr><td>US18</td><td>En tant que système, je veux intégrer FastAPI avec Java Backend.</td><td class="owner">Toi</td><td class="sp">5</td><td><span class="tag high">Haute</span></td></tr>
+      <tr><td>US19</td><td>En tant que système, je veux sauvegarder les résultats AI dans SQLite.</td><td class="owner">Toi</td><td class="sp">3</td><td><span class="tag high">Haute</span></td></tr>
+      <tr><td>US20</td><td>En tant qu'utilisateur, je veux consulter le Dashboard.</td><td class="owner">Toi</td><td class="sp">8</td><td><span class="tag high">Haute</span></td></tr>
+      <tr><td>US21</td><td>En tant qu'utilisateur, je veux consulter mes parcelles et leurs détails.</td><td class="owner">Toi</td><td class="sp">5</td><td><span class="tag high">Haute</span></td></tr>
+      <tr><td>US22</td><td>En tant qu'utilisateur, je veux visualiser les mesures des capteurs.</td><td class="owner">Toi</td><td class="sp">5</td><td><span class="tag high">Haute</span></td></tr>
+      <tr><td>US23</td><td>En tant qu'utilisateur, je veux consulter la météo.</td><td class="owner">Toi</td><td class="sp">3</td><td><span class="tag medium">Moyenne</span></td></tr>
+      <tr><td>US24</td><td>En tant qu'utilisateur, je veux consulter les alertes et recommandations.</td><td class="owner">Toi</td><td class="sp">5</td><td><span class="tag high">Haute</span></td></tr>
+      <tr><td>US25</td><td>En tant qu'utilisateur, je veux utiliser l'interface AI Diagnosis et télécharger des images.</td><td class="owner">Toi</td><td class="sp">5</td><td><span class="tag high">Haute</span></td></tr>
+      <tr><td>US26</td><td>En tant que développeur, je veux tester l'intégration complète du système.</td><td class="owner">Commun</td><td class="sp">8</td><td><span class="tag high">Haute</span></td></tr>
+      <tr><td>US27</td><td>En tant que développeur, je veux préparer la documentation et le guide Windows.</td><td class="owner">Commun</td><td class="sp">5</td><td><span class="tag medium">Moyenne</span></td></tr>
+      <tr><td>US28</td><td>En tant qu'équipe, je veux préparer la présentation et la vidéo de démonstration.</td><td class="owner">Commun</td><td class="sp">5</td><td><span class="tag high">Haute</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section>
+  <div class="section-head"><div><h2>3. Répartition des Story Points</h2><p class="sub">Les points communs sont affichés séparément et ne sont pas attribués deux fois.</p></div></div>
+  <div class="stats">
+    <div class="stat"><small>Toi — Frontend + AI + Integration</small><div class="number" style="color:var(--blue)">57 SP</div><small>39,6 % des points individuels</small><div class="bar"><div class="fill blue"></div></div></div>
+    <div class="stat"><small>Ton amie — Backend + Distributed Systems</small><div class="number" style="color:var(--green)">57 SP</div><small>39,6 % des points individuels</small><div class="bar"><div class="fill green"></div></div></div>
+    <div class="stat"><small>Travail commun</small><div class="number" style="color:var(--amber)">18 SP</div><small>À partager entre les deux</small><div class="bar"><div class="fill" style="width:12%;background:var(--amber)"></div></div></div>
+  </div>
+  <p class="note"><strong>Lecture :</strong> 114 SP sont attribués individuellement (57 + 57), auxquels s'ajoutent 18 SP de travail commun, soit 132 SP au total. Les Story Points restent des estimations relatives, à recalibrer ensemble.</p>
+</section>
+
+<section>
+  <div class="section-head"><div><h2>4. Sprint Planning proposé</h2><p class="sub">Découpage indicatif à adapter selon votre calendrier et les dépendances réelles.</p></div></div>
+  <div class="sprints">
+    <div class="sprint"><b>SPRINT 01</b><h3>Fondations</h3><p>Architecture, Database, Authentication, structure Frontend et démarrage FastAPI.</p></div>
+    <div class="sprint"><b>SPRINT 02</b><h3>Capteurs & TCP</h3><p>Gestion des parcelles, capteurs, TCP Socket et simulateur virtuel.</p></div>
+    <div class="sprint"><b>SPRINT 03</b><h3>Services métier</h3><p>JMS, JNDI, analyse agricole, météo et modèles AI.</p></div>
+    <div class="sprint"><b>SPRINT 04</b><h3>Intégration UI</h3><p>Dashboard, AI Integration, alertes et recommandations.</p></div>
+    <div class="sprint"><b>SPRINT 05</b><h3>Finalisation</h3><p>Tests end-to-end, corrections, documentation et démonstration.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head"><div><h2>5. Definition of Done</h2><p class="sub">Une User Story est terminée lorsque les critères applicables sont validés.</p></div></div>
+  <div class="done">
+    <label><input type="checkbox"> Le code est implémenté conformément à la User Story.</label>
+    <label><input type="checkbox"> Le module fonctionne dans son environnement prévu.</label>
+    <label><input type="checkbox"> Les tests nécessaires passent.</label>
+    <label><input type="checkbox"> Le code est intégré dans GitHub via Pull Request.</label>
+    <label><input type="checkbox"> La documentation concernée est mise à jour.</label>
+    <label><input type="checkbox"> La fonctionnalité est démontrable.</label>
+  </div>
+</section>
+
+<section>
+  <div class="section-head"><div><h2>6. Règles de collaboration</h2></div></div>
+  <div class="card">
+    <ul>
+      <li>Définir avant le développement les contrats REST, formats JSON, noms des Topics JMS et structures des événements.</li>
+      <li>Éviter que les deux membres modifient simultanément les mêmes fichiers centraux, notamment <code>App.java</code> et le schéma SQL.</li>
+      <li>Travailler sur des branches Git séparées, puis intégrer via Pull Requests.</li>
+      <li>La personne responsable d'un module réalise les tests unitaires ; les tests d'intégration sont réalisés ensemble.</li>
+      <li>Les Story Points sont une estimation d'équipe, pas une mesure individuelle de performance ni une garantie de durée.</li>
+    </ul>
+  </div>
+</section>
+<footer>AgriPulse · Product Backlog & Sprint Planning · Document de travail à valider par l'équipe</footer>
+</div>
+</body>
+</html>

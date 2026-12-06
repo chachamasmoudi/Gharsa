@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F4F6F2">
+    <title>Tableau de bord | Gharsa</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/dashboard.css?v=20261206_hdr">
+    <script>if (localStorage.getItem("gharsa_sidebar_collapsed") === "true") document.documentElement.classList.add("sidebar-collapsed");</script>
+
+    <script src="js/shell.js?v=20261206_hdr" defer></script>
+    <script src="js/api.js?v=20261206" defer></script>
+    <script src="js/dashboard.js?v=20261206_sb" defer></script>
+</head>
+
+<body>
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+            <a href="dashboard.html" class="brand" title="Gharsa">
+                <span class="brand-logo-wrap">
+                    <img src="assets/gharsa-logo.png" alt="Gharsa" class="brand-logo-img">
+                </span>
+            </a>
+           <button type="button" class="sidebar-toggle" id="sidebarToggle"
+        aria-label="Ouvrir la barre latérale"
+        aria-expanded="true"
+        title="Ouvrir le menu">
+    ☰
+</button>
+        </div>
+
+        <div class="sidebar-label">MENU PRINCIPAL</div>
+
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="dashboard.html" class="nav-link active" aria-current="page">
+                <span class="nav-icon">⌂</span>
+                <span>Tableau de bord</span>
+            </a>
+
+            <a href="parcels.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                <span>Mes parcelles</span>
+            </a>
+
+            <a href="sensors.html" class="nav-link">
+                <span class="nav-icon">⌁</span>
+                <span>Capteurs</span>
+            </a>
+
+            <a href="weather.html" class="nav-link">
+                <span class="nav-icon">☼</span>
+                <span>Météo</span>
+            </a>
+
+            <a href="alerts.html" class="nav-link">
+                <span class="nav-icon">♧</span>
+                <span>Alertes</span>
+            </a>
+
+            <a href="ai-diagnosis.html" class="nav-link">
+                <span class="nav-icon">✳</span>
+                <span>Diagnostic IA</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-label">COMPTE</div>
+
+            <a href="profile.html" class="nav-link">
+                <span class="nav-icon">◎</span>
+                <span>Mon profil</span>
+            </a>
+
+            <button class="nav-link logout-button" id="logoutButton">
+                <span class="nav-icon">↪</span>
+                <span>Déconnexion</span>
+            </button>
+
+            <div class="sidebar-footer">
+                <span class="footer-dot"></span>
+                <span>Plateforme agricole Gharsa</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+            <button class="mobile-menu" id="mobileMenu" aria-label="Ouvrir la navigation">
+                ☰
+            </button>
+
+            <div class="breadcrumb">
+                <span>Gestion agricole</span>
+                <span class="breadcrumb-separator">/</span>
+                <strong>Tableau de bord</strong>
+            </div>
+
+            <div class="topbar-actions">
+                <span class="today-date" id="currentDate">Aujourd'hui</span>
+
+                <div class="user-profile">
+                    <div class="avatar" id="userAvatar">G</div>
+                    <div class="user-details">
+                        <strong id="userName">Agriculteur</strong>
+                        <span id="userRole">Agriculteur</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <div class="page-content">
+
+            <!-- WELCOME -->
+            <section class="welcome-section">
+                <div class="welcome-content">
+                    <span class="eyebrow">VOTRE ESPACE AGRICOLE</span>
+                    <h1>Ravi de vous revoir, <span id="welcomeName">Agriculteur</span>.</h1>
+                    <p>
+                        Voici l'aperçu en direct de votre exploitation agricole.
+                    </p>
+
+                    <a href="parcels.html" class="primary-button">
+                        Explorer mes parcelles <span>→</span>
+                    </a>
+                </div>
+
+                <div class="welcome-decoration" aria-hidden="true">
+                    <div class="sun-circle"></div>
+                    <div class="field field-one"></div>
+                    <div class="field field-two"></div>
+                    <div class="field field-three"></div>
+                    <div class="plant plant-one">♣</div>
+                    <div class="plant plant-two">♣</div>
+                </div>
+            </section>
+
+            <!-- KPI -->
+            <section class="section-block">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">VUE D'ENSEMBLE</span>
+                        <h2>Votre exploitation en un coup d'œil</h2>
+                    </div>
+
+                    <button class="text-button" id="refreshButton">
+                        ↻ Actualiser les données
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-icon green-icon">▦</span>
+                            <span class="stat-caption">VOTRE EXPLOITATION</span>
+                        </div>
+                        <strong class="stat-value" id="totalPlots">—</strong>
+                        <span class="stat-label">Total des parcelles</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-icon healthy-icon">✓</span>
+                            <span class="stat-caption">ÉTAT DES PARCELLES</span>
+                        </div>
+                        <strong class="stat-value unavailable" id="healthyCount">—</strong>
+                        <span class="stat-label">Parcelles saines</span>
+                        <span class="stat-note" id="healthyNote">En attente d'analyse des capteurs</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-icon warning-icon">!</span>
+                            <span class="stat-caption">ÉTAT DES PARCELLES</span>
+                        </div>
+                        <strong class="stat-value unavailable" id="warningCount">—</strong>
+                        <span class="stat-label">Parcelles en avertissement</span>
+                        <span class="stat-note" id="warningNote">En attente d'analyse des capteurs</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-icon critical-icon">!</span>
+                            <span class="stat-caption">ÉTAT DES PARCELLES</span>
+                        </div>
+                        <strong class="stat-value unavailable" id="criticalCount">—</strong>
+                        <span class="stat-label">Parcelles critiques</span>
+                        <span class="stat-note" id="criticalNote">En attente d'analyse des capteurs</span>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-icon insufficient-icon">?</span>
+                            <span class="stat-caption">ÉTAT DES PARCELLES</span>
+                        </div>
+                        <strong class="stat-value unavailable" id="insufficientCount">—</strong>
+                        <span class="stat-label">Données insuffisantes</span>
+                        <span class="stat-note" id="insufficientNote">Mesures absentes ou obsolètes</span>
+                    </article>
+                </div>
+            </section>
+
+            <!-- WEATHER + ALERTS -->
+            <section class="overview-grid">
+
+                <article class="panel weather-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">MÉTÉO</span>
+                            <h2>Aperçu météo</h2>
+                        </div>
+                        <a href="weather.html" class="panel-link">Voir les détails →</a>
+                    </div>
+
+                    <div class="weather-location" id="weatherLocation">
+                        Sélectionnez une parcelle
+                    </div>
+
+                    <div class="weather-main">
+                        <div>
+                            <strong id="weatherTemperature">—°</strong>
+                            <p id="weatherCondition">Météo indisponible</p>
+                        </div>
+                        <div class="weather-symbol" id="weatherSymbol">☀</div>
+                    </div>
+
+                    <div class="weather-details">
+                        <div class="weather-detail">
+                            <span>Humidité</span>
+                            <strong id="weatherHumidity">—</strong>
+                        </div>
+                        <div class="weather-detail">
+                            <span>Pluie</span>
+                            <strong id="weatherRain">—</strong>
+                        </div>
+                        <div class="weather-detail">
+                            <span>Vent</span>
+                            <strong id="weatherWind">—</strong>
+                        </div>
+                    </div>
+
+                    <p class="weather-footnote" id="weatherFootnote">
+                        Les données météo s'afficheront lorsque les coordonnées de la parcelle seront disponibles.
+                    </p>
+                </article>
+
+                <article class="panel alerts-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">VIGILANCE</span>
+                            <h2>Alertes récentes</h2>
+                        </div>
+                        <a href="alerts.html" class="panel-link">Tout voir →</a>
+                    </div>
+
+                    <div class="dashboard-alerts-summary" id="dashboardAlertsSummary">
+                        <span class="dashboard-alert-pill is-open">
+                            Non lues : <strong id="dashboardOpenAlerts">—</strong>
+                        </span>
+                        <span class="dashboard-alert-pill is-critical">
+                            Critiques non lues : <strong id="dashboardCriticalAlerts">—</strong>
+                        </span>
+                    </div>
+
+                    <div id="dashboardAlertsContainer" class="dashboard-alerts-list">
+                        <div class="loading-state">Chargement des alertes récentes…</div>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- PARCELS -->
+            <section class="section-block parcels-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">VOS TERRES</span>
+                        <h2>Mes parcelles</h2>
+                        <p class="section-description">
+                            Un aperçu rapide de vos parcelles agricoles enregistrées.
+                        </p>
+                    </div>
+
+                    <a href="parcels.html" class="outline-button">
+                        Voir toutes les parcelles <span>→</span>
+                    </a>
+                </div>
+
+                <div class="parcel-grid" id="parcelGrid">
+                    <div class="loading-state">Chargement de vos parcelles…</div>
+                </div>
+            </section>
+
+            <footer class="page-footer">
+                <span>© 2026 Gharsa. Plateforme d'intelligence agricole.</span>
+                <span>Cultivons plus intelligemment, ensemble.</span>
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+</body>
+</html>
