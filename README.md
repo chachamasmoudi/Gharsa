@@ -197,13 +197,22 @@ Une parcelle doit disposer de coordonnées géographiques valides pour demander 
 
 Gharsa adopte une architecture modulaire composée d’une interface web, d’un backend central et de services spécialisés.
 
+
 ### Vue d’ensemble
+
+#### 1. Chaîne météorologique
+![Chaîne météorologique](frontend/frontend/assets/Chaîne-météo.png)
+
+#### 2. Chaîne IoT
+![Chaîne IoT](frontend/frontend/assets/Chaîne-IoT.png)
+
+#### 3. Chaîne Intelligence Artificielle
+![Chaîne IA](frontend/frontend/assets/Chaîne-IA.png)
 
 **Vue d’ensemble du système**
 
 <table>
 <tr><td align="center" bgcolor="#F1F4EE">
-<img src="frontend/frontend/assets/Cha%C3%AEne-IoT.png" alt="Architecture globale de Gharsa" width="100%">
 </td></tr>
 </table>
 
